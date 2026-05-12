@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalito's Way Group — EAT. DRINK. LIVE.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --kwg-dark: #1a1612;
+  --kwg-charcoal: #2a2420;
+  --kwg-coral: #e07558;
+  --kwg-coral-light: #f09070;
+  --kwg-gold: #c9952a;
+  --kwg-gold-light: #e8b84b;
+  --kwg-cream: #f5ead7;
+  --kwg-sand: #d4b896;
+  --kwg-brown: #4a2e1a;
+  --font-hand: 'Caveat', cursive;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-vintage: 'Special Elite', monospace;
+}
+*, *::before, *::after { cursor: none !important; box-sizing: border-box; margin: 0; padding: 0; }
+.cursor { width:32px; height:32px; position:fixed; top:0; left:0; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); transition:transform 0.1s ease; }
+.cursor-dot { width:6px; height:6px; background:var(--kwg-coral); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); }
+html, body { min-height:100vh; background:var(--kwg-dark); color:var(--kwg-cream); font-family:var(--font-body); overflow-x:hidden; }
+.nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(26,22,18,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(201,149,42,0.2); }
+.nav-inner { display:flex; align-items:center; justify-content:space-between; padding:12px 36px; max-width:1400px; margin:0 auto; }
+.nav-logo img { height:38px; width:auto; }
+.nav-links { display:flex; gap:2px; align-items:center; flex-wrap:wrap; }
+.nav-links a { font-family:var(--font-hand); font-size:16px; font-weight:600; color:var(--kwg-cream); text-decoration:none; padding:6px 11px; border-radius:4px; transition:all 0.2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.active { color:var(--kwg-coral); background:rgba(224,117,88,0.1); }
+.nav-cta { background:var(--kwg-coral) !important; color:var(--kwg-dark) !important; font-weight:700 !important; border-radius:20px !important; padding:8px 18px !important; }
+.nav-cta:hover { background:var(--kwg-coral-light) !important; color:var(--kwg-dark) !important; }
+.page { display:none; min-height:100vh; padding-top:72px; }
+.page.active { display:block; }
+/* HERO */
+.hero { min-height:calc(100vh - 72px); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; background:var(--kwg-dark); text-align:center; padding:40px 20px; }
+.hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%, rgba(224,117,88,0.08) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(201,149,42,0.06) 0%, transparent 60%); }
+.hero-pattern { position:absolute; inset:0; opacity:0.03; background-image:repeating-linear-gradient(45deg, var(--kwg-gold) 0, var(--kwg-gold) 1px, transparent 0, transparent 50%); background-size:20px 20px; }
+.tagline-sub { font-family:var(--font-hand); font-size:20px; color:var(--kwg-gold); letter-spacing:2px; margin-bottom:8px; position:relative; z-index:2; animation:fadeInDown 0.8s ease; }
+.tagline-main { font-family:var(--font-display); font-size:clamp(52px,8vw,110px); color:var(--kwg-cream); line-height:0.95; letter-spacing:2px; position:relative; z-index:2; animation:fadeInUp 0.9s ease; }
+.tagline-main span { color:var(--kwg-coral); }
+.tagline-desc { font-family:var(--font-hand); font-size:22px; color:var(--kwg-sand); margin-top:12px; position:relative; z-index:2; }
+.hero-kwg-logo { position:relative; z-index:2; margin:30px auto 20px; animation:fadeIn 1s ease 0.3s both; }
+.hero-kwg-logo img { height:110px; width:auto; }
+.brand-trio { display:flex; gap:30px; justify-content:center; margin:30px auto; max-width:820px; position:relative; z-index:2; animation:fadeInUp 1s ease 0.5s both; }
+.brand-card { background:rgba(255,255,255,0.04); border:1px solid rgba(201,149,42,0.15); border-radius:12px; padding:22px; text-align:center; flex:1; transition:all 0.3s ease; position:relative; overflow:hidden; }
+.brand-card:hover { border-color:rgba(224,117,88,0.4); transform:translateY(-4px); }
+.brand-card img { height:72px; width:auto; margin:0 auto 12px; display:block; }
+.brand-card.light-logo img { filter:brightness(0) invert(1); opacity:0.8; }
+.brand-card h3 { font-family:var(--font-display); font-size:18px; color:var(--kwg-gold); letter-spacing:2px; margin-bottom:6px; }
+.brand-card p { font-family:var(--font-body); font-size:13px; color:var(--kwg-sand); line-height:1.5; }
+/* SECTIONS */
+.section { max-width:1100px; margin:0 auto; padding:70px 40px; }
+.section-title { font-family:var(--font-display); font-size:clamp(36px,5vw,64px); color:var(--kwg-cream); margin-bottom:10px; letter-spacing:2px; }
+.section-title span { color:var(--kwg-coral); }
+.section-subtitle { font-family:var(--font-hand); font-size:20px; color:var(--kwg-gold); margin-bottom:36px; }
+.divider { height:2px; background:linear-gradient(90deg,transparent,var(--kwg-coral),var(--kwg-gold),transparent); margin:50px 0; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+.about-text p { font-size:16px; line-height:1.8; color:rgba(245,234,215,0.85); margin-bottom:16px; }
+.about-text .highlight { font-family:var(--font-hand); font-size:22px; color:var(--kwg-coral); margin:20px 0; line-height:1.4; }
+.founder-badge { background:var(--kwg-charcoal); border:1px solid var(--kwg-gold); border-radius:16px; padding:30px; text-align:center; }
+.founder-badge .fi { font-size:56px; margin-bottom:12px; }
+.founder-badge h3 { font-family:var(--font-display); font-size:32px; color:var(--kwg-gold); letter-spacing:2px; }
+.founder-badge p { font-family:var(--font-hand); font-size:18px; color:var(--kwg-sand); margin-top:6px; }
+.founder-badge .founder-desc { font-size:14px; color:rgba(212,184,150,0.6); line-height:1.7; margin-top:16px; }
+.founder-badge .founder-quote { font-family:var(--font-hand); font-size:17px; color:var(--kwg-coral); margin-top:14px; }
+.brand-detail-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:36px; }
+.brand-detail-card { background:var(--kwg-charcoal); border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.06); transition:transform 0.3s ease; }
+.brand-detail-card:hover { transform:translateY(-5px); }
+.brand-detail-card .card-header { padding:28px 22px 18px; text-align:center; background:rgba(255,255,255,0.03); }
+.brand-detail-card .card-header img { height:65px; width:auto; margin:0 auto 14px; display:block; }
+.brand-detail-card .card-header.light img { filter:brightness(0) invert(1); opacity:0.8; }
+.brand-detail-card .card-body { padding:18px 22px 26px; }
+.brand-detail-card .card-body h4 { font-family:var(--font-display); font-size:21px; color:var(--kwg-gold); letter-spacing:1px; margin-bottom:10px; }
+.brand-detail-card .card-body p { font-size:14px; line-height:1.7; color:var(--kwg-sand); }
+.brand-detail-card .card-body .tag { display:inline-block; background:rgba(224,117,88,0.15); color:var(--kwg-coral); font-family:var(--font-hand); font-size:14px; padding:3px 10px; border-radius:20px; margin:4px 2px 0 0; }
+/* GALLERY */
+.gallery-hero { background:var(--kwg-charcoal); padding:55px 40px 35px; text-align:center; }
+.gallery-tabs { display:flex; gap:12px; justify-content:center; margin:26px 0; }
+.gallery-tab { font-family:var(--font-hand); font-size:18px; padding:10px 22px; border-radius:30px; border:2px solid rgba(255,255,255,0.15); color:var(--kwg-sand); background:transparent; transition:all 0.2s; }
+.gallery-tab.active, .gallery-tab:hover { border-color:var(--kwg-coral); color:var(--kwg-coral); background:rgba(224,117,88,0.1); }
+.gallery-section { display:none; padding:36px 40px; max-width:1200px; margin:0 auto; }
+.gallery-section.active { display:block; }
+.gallery-subsection { margin-bottom:44px; }
+.gallery-subsection h3 { font-family:var(--font-hand); font-size:26px; color:var(--kwg-gold); margin-bottom:18px; border-left:3px solid var(--kwg-coral); padding-left:14px; }
+.gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+.gallery-item { background:var(--kwg-charcoal); border-radius:10px; overflow:hidden; aspect-ratio:4/3; position:relative; border:1px solid rgba(255,255,255,0.05); transition:transform 0.2s; }
+.gallery-item:hover { transform:scale(1.02); }
+.gallery-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px; background:linear-gradient(135deg,rgba(224,117,88,0.1),rgba(201,149,42,0.05)); }
+.gallery-placeholder span { font-family:var(--font-hand); font-size:13px; color:var(--kwg-sand); margin-top:8px; text-align:center; padding:0 8px; }
+/* BOOKING */
+.booking-hero { background:linear-gradient(135deg,var(--kwg-dark),var(--kwg-charcoal)); padding:55px 40px; text-align:center; }
+.booking-brand-selector { display:flex; gap:14px; justify-content:center; margin:26px 0; flex-wrap:wrap; }
+.brand-select-btn { font-family:var(--font-hand); font-size:18px; padding:11px 26px; border-radius:30px; border:2px solid rgba(255,255,255,0.15); color:var(--kwg-sand); background:transparent; transition:all 0.2s; }
+.brand-select-btn.active, .brand-select-btn:hover { background:var(--kwg-coral); border-color:var(--kwg-coral); color:var(--kwg-dark); font-weight:700; }
+.booking-section { display:none; }
+.booking-section.active { display:block; }
+.booking-form-wrap { max-width:780px; margin:0 auto; padding:36px 40px; }
+.booking-form-title { font-family:var(--font-hand); font-size:26px; color:var(--kwg-coral); margin-bottom:6px; }
+.booking-table-types { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+.table-type-card { background:var(--kwg-charcoal); border:2px solid rgba(255,255,255,0.08); border-radius:12px; padding:18px; text-align:center; transition:all 0.2s; }
+.table-type-card.selected, .table-type-card:hover { border-color:var(--kwg-coral); background:rgba(224,117,88,0.08); }
+.table-type-card .icon { font-size:32px; margin-bottom:8px; }
+.table-type-card h4 { font-family:var(--font-display); font-size:20px; color:var(--kwg-gold); letter-spacing:1px; }
+.table-type-card p { font-size:13px; color:var(--kwg-sand); margin-top:5px; }
+.table-type-card .price { font-family:var(--font-hand); font-size:17px; color:var(--kwg-coral); margin-top:7px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.form-group { margin-bottom:14px; }
+.form-group label { display:block; font-family:var(--font-hand); font-size:16px; color:var(--kwg-sand); margin-bottom:5px; }
+.form-group input, .form-group select, .form-group textarea { width:100%; padding:11px 14px; background:var(--kwg-charcoal); border:1px solid rgba(255,255,255,0.12); border-radius:8px; color:var(--kwg-cream); font-family:var(--font-body); font-size:15px; transition:border-color 0.2s; outline:none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--kwg-coral); }
+.form-group select option { background:var(--kwg-charcoal); }
+.btn-primary { background:var(--kwg-coral); color:var(--kwg-dark); font-family:var(--font-hand); font-size:20px; font-weight:700; padding:13px 38px; border-radius:30px; border:none; transition:all 0.2s; width:100%; margin-top:6px; }
+.btn-primary:hover { background:var(--kwg-coral-light); transform:translateY(-2px); }
+.booking-note { font-family:var(--font-hand); font-size:15px; color:var(--kwg-sand); text-align:center; margin-top:14px; }
+.booking-note span { color:var(--kwg-coral); }
+/* MENU */
+.menu-hero { padding:55px 40px; text-align:center; background:linear-gradient(135deg, var(--kwg-dark), rgba(42,36,32,0.9)); }
+.menu-brand-tabs { display:flex; gap:14px; justify-content:center; margin:26px 0; flex-wrap:wrap; }
+.menu-tab { font-family:var(--font-display); font-size:20px; letter-spacing:2px; padding:11px 30px; border-radius:4px; border:2px solid rgba(201,149,42,0.3); color:var(--kwg-sand); background:transparent; transition:all 0.2s; }
+.menu-tab.active, .menu-tab:hover { border-color:var(--kwg-gold); color:var(--kwg-dark); background:var(--kwg-gold); }
+.menu-section { display:none; max-width:1000px; margin:0 auto; padding:36px 40px; }
+.menu-section.active { display:block; }
+.menu-category { margin-bottom:38px; }
+.menu-category h3 { font-family:var(--font-hand); font-size:27px; color:var(--kwg-coral); margin-bottom:18px; }
+.menu-category h3::after { content:''; display:block; height:2px; background:linear-gradient(90deg,var(--kwg-coral),transparent); margin-top:5px; }
+.menu-items { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.menu-item { background:var(--kwg-charcoal); border-radius:10px; padding:14px 16px; display:flex; justify-content:space-between; align-items:flex-start; border:1px solid rgba(255,255,255,0.05); transition:border-color 0.2s; }
+.menu-item:hover { border-color:rgba(201,149,42,0.25); }
+.menu-item-info h4 { font-family:var(--font-hand); font-size:17px; color:var(--kwg-cream); margin-bottom:3px; }
+.menu-item-info p { font-size:12px; color:var(--kwg-sand); line-height:1.5; }
+.menu-item-price { font-family:var(--font-hand); font-size:16px; color:var(--kwg-gold); white-space:nowrap; margin-left:12px; }
+/* MAP */
+.map-page { background:#2a1a0a; min-height:100vh; }
+.map-header { text-align:center; padding:50px 40px 20px; }
+.map-subtitle { font-family:var(--font-vintage); font-size:15px; color:#a08060; letter-spacing:3px; text-transform:uppercase; margin-bottom:8px; }
+.map-container { max-width:980px; margin:0 auto; padding:24px 30px; }
+.map-svg-wrap { background:#d4a85c; border-radius:6px; border:4px solid #8b5e2a; box-shadow:0 0 0 2px #6b3e1a, 0 8px 40px rgba(0,0,0,0.6); position:relative; overflow:hidden; }
+.map-legend { display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin:20px 0; }
+.legend-item { display:flex; align-items:center; gap:9px; font-family:var(--font-vintage); font-size:14px; color:#c8a060; }
+/* CONTACT */
+.contact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:36px 0; }
+.contact-card { background:var(--kwg-charcoal); border-radius:14px; padding:26px; border:1px solid rgba(255,255,255,0.06); }
+.contact-card .cbl { height:55px; width:auto; margin-bottom:14px; display:block; }
+.contact-card .cbl.light { filter:brightness(0) invert(1); opacity:0.75; }
+.contact-card h3 { font-family:var(--font-display); font-size:22px; color:var(--kwg-gold); letter-spacing:2px; margin-bottom:14px; }
+.contact-item { display:flex; align-items:flex-start; gap:11px; margin-bottom:11px; font-size:14px; }
+.contact-item .icon { font-size:17px; min-width:22px; }
+.contact-item p { color:var(--kwg-sand); line-height:1.6; }
+.contact-item strong { color:var(--kwg-cream); display:block; }
+.review-form-wrap { max-width:680px; margin:0 auto; background:var(--kwg-charcoal); border-radius:16px; padding:38px; border:1px solid rgba(255,255,255,0.06); }
+.review-form-wrap h3 { font-family:var(--font-hand); font-size:30px; color:var(--kwg-coral); margin-bottom:6px; }
+.stars { display:flex; gap:6px; margin:14px 0; }
+.star { font-size:28px; color:var(--kwg-sand); transition:color 0.1s; }
+.star:hover, .star.active { color:var(--kwg-gold); }
+/* ORDER */
+.order-hero { background:linear-gradient(135deg,#1a0a05,var(--kwg-charcoal)); padding:55px 40px; text-align:center; }
+.cocktail-feature { background:linear-gradient(135deg,rgba(201,149,42,0.12),rgba(224,117,88,0.08)); border:1px solid var(--kwg-gold); border-radius:14px; padding:30px; margin:36px 0; text-align:center; position:relative; overflow:hidden; }
+.cocktail-feature::before { content:'🍹'; position:absolute; font-size:110px; opacity:0.06; right:-15px; top:-15px; pointer-events:none; }
+.cocktail-feature h3 { font-family:var(--font-display); font-size:34px; color:var(--kwg-gold); letter-spacing:3px; margin-bottom:10px; }
+.cocktail-feature p { font-family:var(--font-hand); font-size:18px; color:var(--kwg-sand); max-width:580px; margin:0 auto 18px; line-height:1.6; }
+.cocktail-bags { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; }
+.cocktail-bag { background:rgba(0,0,0,0.3); border-radius:12px; padding:18px; text-align:center; border:1px solid rgba(201,149,42,0.2); transition:all 0.2s; }
+.cocktail-bag:hover { border-color:var(--kwg-gold); background:rgba(201,149,42,0.08); }
+.cocktail-bag .emoji { font-size:30px; margin-bottom:8px; }
+.cocktail-bag h4 { font-family:var(--font-hand); font-size:17px; color:var(--kwg-gold); margin-bottom:3px; }
+.cocktail-bag p { font-size:12px; color:var(--kwg-sand); }
+.cocktail-bag .items-list { font-size:12px; color:rgba(212,184,150,0.7); margin-top:5px; line-height:1.6; }
+.order-brand-tabs { display:flex; gap:14px; justify-content:center; margin:26px 0; flex-wrap:wrap; }
+.order-tab { font-family:var(--font-hand); font-size:18px; padding:10px 26px; border-radius:30px; border:2px solid rgba(255,255,255,0.12); color:var(--kwg-sand); background:transparent; transition:all 0.2s; }
+.order-tab.active, .order-tab:hover { border-color:var(--kwg-coral); color:var(--kwg-coral); background:rgba(224,117,88,0.1); }
+.order-section { display:none; max-width:1100px; margin:0 auto; padding:36px 40px; }
+.order-section.active { display:block; }
+.order-category { margin-bottom:38px; }
+.order-category h3 { font-family:var(--font-hand); font-size:25px; color:var(--kwg-coral); margin-bottom:18px; }
+.order-items { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+.order-item { background:var(--kwg-charcoal); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.05); display:flex; flex-direction:column; transition:all 0.2s; }
+.order-item:hover { border-color:rgba(224,117,88,0.3); transform:translateY(-2px); }
+.order-item .item-emoji { font-size:30px; margin-bottom:9px; }
+.order-item h4 { font-family:var(--font-hand); font-size:17px; color:var(--kwg-cream); margin-bottom:4px; }
+.order-item p { font-size:12px; color:var(--kwg-sand); flex:1; margin-bottom:12px; }
+.order-item-footer { display:flex; justify-content:space-between; align-items:center; }
+.item-price { font-family:var(--font-hand); font-size:17px; color:var(--kwg-gold); }
+.add-btn { background:var(--kwg-coral); color:var(--kwg-dark); border:none; border-radius:20px; padding:6px 15px; font-family:var(--font-hand); font-size:15px; font-weight:700; transition:all 0.2s; }
+.add-btn:hover { background:var(--kwg-coral-light); }
+.new-badge { background:var(--kwg-gold); color:var(--kwg-dark); font-size:10px; font-weight:700; padding:2px 7px; border-radius:10px; font-family:var(--font-body); letter-spacing:1px; margin-left:7px; vertical-align:middle; }
+/* CAREERS */
+.careers-hero { padding:55px 40px; text-align:center; background:linear-gradient(135deg,var(--kwg-dark),var(--kwg-charcoal)); }
+.jobs-section { max-width:1100px; margin:0 auto; padding:36px 40px; }
+.brand-jobs { margin-bottom:55px; }
+.brand-jobs-header { display:flex; align-items:center; gap:18px; margin-bottom:22px; }
+.brand-jobs-header img { height:48px; width:auto; }
+.brand-jobs-header.light img { filter:brightness(0) invert(1); opacity:0.8; }
+.brand-jobs-header h3 { font-family:var(--font-display); font-size:27px; color:var(--kwg-gold); letter-spacing:2px; }
+.job-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
+.job-card { background:var(--kwg-charcoal); border-radius:12px; padding:22px; border:1px solid rgba(255,255,255,0.06); transition:all 0.2s; }
+.job-card:hover { border-color:rgba(201,149,42,0.3); transform:translateY(-3px); }
+.job-card .job-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:9px; }
+.job-card h4 { font-family:var(--font-hand); font-size:19px; color:var(--kwg-cream); }
+.job-type { font-size:11px; background:rgba(201,149,42,0.15); color:var(--kwg-gold); padding:3px 9px; border-radius:10px; white-space:nowrap; }
+.job-card p { font-size:13px; color:var(--kwg-sand); line-height:1.6; margin-bottom:11px; }
+.job-details { display:flex; gap:11px; flex-wrap:wrap; margin-bottom:14px; }
+.job-detail { font-size:12px; color:rgba(212,184,150,0.7); display:flex; align-items:center; gap:3px; }
+.apply-btn { background:transparent; border:1px solid var(--kwg-coral); color:var(--kwg-coral); font-family:var(--font-hand); font-size:15px; padding:7px 18px; border-radius:20px; transition:all 0.2s; }
+.apply-btn:hover { background:var(--kwg-coral); color:var(--kwg-dark); }
+/* EVENTS */
+.events-hero { padding:55px 40px; text-align:center; background:var(--kwg-dark); }
+.events-brand-tabs { display:flex; gap:14px; justify-content:center; margin:26px 0; flex-wrap:wrap; }
+.events-tab { font-family:var(--font-hand); font-size:18px; padding:10px 26px; border-radius:30px; border:2px solid rgba(255,255,255,0.12); color:var(--kwg-sand); background:transparent; transition:all 0.2s; }
+.events-tab.active, .events-tab:hover { border-color:var(--kwg-gold); color:var(--kwg-gold); background:rgba(201,149,42,0.1); }
+.events-section { display:none; max-width:1100px; margin:0 auto; padding:36px 40px; }
+.events-section.active { display:block; }
+.event-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; }
+.event-card { background:var(--kwg-charcoal); border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.06); transition:all 0.3s ease; }
+.event-card:hover { transform:translateY(-4px); border-color:rgba(201,149,42,0.3); }
+.event-card-banner { height:116px; display:flex; align-items:center; justify-content:center; font-size:48px; background:linear-gradient(135deg,rgba(224,117,88,0.2),rgba(201,149,42,0.1)); position:relative; }
+.event-date-badge { position:absolute; top:11px; right:11px; background:var(--kwg-coral); color:var(--kwg-dark); font-family:var(--font-display); font-size:12px; letter-spacing:1px; padding:3px 11px; border-radius:4px; }
+.event-card-body { padding:18px; }
+.event-card-body h4 { font-family:var(--font-hand); font-size:22px; color:var(--kwg-gold); margin-bottom:5px; }
+.event-card-body p { font-size:13px; color:var(--kwg-sand); line-height:1.6; margin-bottom:11px; }
+.event-time { font-family:var(--font-hand); font-size:15px; color:var(--kwg-coral); margin-bottom:9px; }
+.dj-lineup { border-top:1px solid rgba(255,255,255,0.06); padding-top:11px; margin-top:11px; }
+.dj-lineup h5 { font-family:var(--font-hand); font-size:15px; color:var(--kwg-sand); margin-bottom:6px; }
+.dj-list { display:flex; gap:7px; flex-wrap:wrap; }
+.dj-tag { background:rgba(201,149,42,0.15); color:var(--kwg-gold); font-size:12px; padding:3px 9px; border-radius:12px; }
+.tickets-btn { display:block; text-align:center; background:var(--kwg-gold); color:var(--kwg-dark); font-family:var(--font-hand); font-size:16px; font-weight:700; padding:9px; border-radius:8px; margin-top:11px; text-decoration:none; transition:all 0.2s; }
+.tickets-btn:hover { background:var(--kwg-gold-light); }
+/* UTILS */
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+.kwg-joke { font-family:var(--font-hand); font-size:16px; color:rgba(212,184,150,0.45); font-style:italic; text-align:center; padding:12px 40px; }
+footer { background:var(--kwg-dark); border-top:1px solid rgba(255,255,255,0.06); padding:36px; text-align:center; margin-top:50px; }
+footer .footer-logos { display:flex; gap:36px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:22px; }
+footer .footer-logos img { height:36px; width:auto; opacity:0.55; }
+footer .footer-logos img.light { filter:brightness(0) invert(1); }
+footer p { font-family:var(--font-hand); font-size:16px; color:rgba(212,184,150,0.4); line-height:1.7; }
+footer .footer-links { display:flex; gap:18px; justify-content:center; margin:14px 0; }
+footer .footer-links a { font-family:var(--font-hand); font-size:15px; color:rgba(212,184,150,0.45); text-decoration:none; }
+footer .footer-links a:hover { color:var(--kwg-coral); }
+
+
+:root {
+  --dark: var(--kwg-dark);
+  --charcoal: var(--kwg-charcoal);
+  --coral: var(--kwg-coral);
+  --gold: var(--kwg-gold);
+  --cream: var(--kwg-cream);
+  --sand: var(--kwg-sand);
+}
+
+
+/* ===== GALLERY ===== */
+.gallery-section-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--coral);text-align:center;margin:24px 0 12px;letter-spacing:2px;}
+.gallery-sub-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;}
+.sub-tab{background:var(--charcoal);color:var(--cream);border:1px solid var(--gold);padding:8px 18px;border-radius:20px;font-family:'DM Sans',sans-serif;cursor:none;font-size:.85rem;transition:all .3s;}
+.sub-tab.active,.sub-tab:hover{background:var(--coral);border-color:var(--coral);color:#fff;}
+.sub-content{display:none;}
+.sub-content.active{display:block;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:0 16px 30px;}
+.gallery-card{border-radius:12px;overflow:hidden;background:var(--charcoal);border:1px solid rgba(201,149,42,.2);transition:transform .3s;}
+.gallery-card:hover{transform:translateY(-4px);}
+.gallery-card.tall{grid-row:span 2;}
+.gallery-card.wide{grid-column:span 2;}
+.gallery-img{width:100%;height:200px;background:linear-gradient(135deg,var(--charcoal) 0%,var(--dark) 100%);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
+.gallery-card.tall .gallery-img{height:416px;}
+.kuku-ev1::after,.kuku-ev2::after,.kuku-ev3::after,.kuku-ev4::after,.kuku-ev5::after,
+.sam-ev1::after,.sam-ev2::after,.sam-ev3::after,.sam-ev4::after,
+.wav-ev1::after,.wav-ev2::after,.wav-ev3::after,.wav-ev4::after,
+.kuku-f1::after,.kuku-f2::after,.kuku-f3::after,.kuku-f4::after,.kuku-f5::after,
+.sam-f1::after,.sam-f2::after,.sam-f3::after,.sam-f4::after,
+.wav-f1::after,.wav-f2::after,.wav-f3::after,.wav-f4::after,
+.kuku-s1::after,.kuku-s2::after,.kuku-s3::after,
+.sam-s1::after,.sam-s2::after,.sam-s3::after,
+.wav-s1::after,.wav-s2::after,.wav-s3::after{content:attr(data-emoji);font-size:4rem;position:absolute;}
+.kuku-ev1{background:linear-gradient(135deg,#3a1a0a,#e07558);}
+.kuku-ev1::before{content:"🎧";font-size:5rem;line-height:1;}
+.kuku-ev2{background:linear-gradient(135deg,#2a1a0a,#c9952a);}
+.kuku-ev2::before{content:"🥁";font-size:5rem;}
+.kuku-ev3{background:linear-gradient(135deg,#1a1a2a,#e07558);}
+.kuku-ev3::before{content:"👑";font-size:5rem;}
+.kuku-ev4{background:linear-gradient(135deg,#2a0a0a,#e07558);}
+.kuku-ev4::before{content:"🎂";font-size:5rem;}
+.kuku-ev5{background:linear-gradient(135deg,#1a2a1a,#c9952a);}
+.kuku-ev5::before{content:"🌙";font-size:5rem;}
+.kuku-f1{background:linear-gradient(135deg,#3a1500,#e07558);}
+.kuku-f1::before{content:"🔥";font-size:5rem;}
+.kuku-f2{background:linear-gradient(135deg,#2a1000,#c9952a);}
+.kuku-f2::before{content:"🍗";font-size:5rem;}
+.kuku-f3{background:linear-gradient(135deg,#1a0800,#e07558);}
+.kuku-f3::before{content:"🥩";font-size:5rem;}
+.kuku-f4{background:linear-gradient(135deg,#2a1800,#c9952a);}
+.kuku-f4::before{content:"🍚";font-size:5rem;}
+.kuku-f5{background:linear-gradient(135deg,#3a0800,#e07558);}
+.kuku-f5::before{content:"🌶️";font-size:5rem;}
+.kuku-s1{background:linear-gradient(135deg,#1a0800,#3a1500);}
+.kuku-s1::before{content:"🏠";font-size:5rem;}
+.kuku-s2{background:linear-gradient(135deg,#1a1a2a,#3a1500);}
+.kuku-s2::before{content:"👑";font-size:5rem;}
+.kuku-s3{background:linear-gradient(135deg,#2a0a00,#e07558);}
+.kuku-s3::before{content:"🔥";font-size:5rem;}
+.sam-ev1{background:linear-gradient(135deg,#0a1a2a,#2a7f9a);}
+.sam-ev1::before{content:"☀️";font-size:5rem;}
+.sam-ev2{background:linear-gradient(135deg,#0a2a1a,#1a5f7a);}
+.sam-ev2::before{content:"🎣";font-size:5rem;}
+.sam-ev3{background:linear-gradient(135deg,#1a1a2a,#2a7f9a);}
+.sam-ev3::before{content:"🍷";font-size:5rem;}
+.sam-ev4{background:linear-gradient(135deg,#0a1a1a,#1a5f7a);}
+.sam-ev4::before{content:"🌅";font-size:5rem;}
+.sam-f1{background:linear-gradient(135deg,#0a2a2a,#2a7f9a);}
+.sam-f1::before{content:"🦐";font-size:5rem;}
+.sam-f2{background:linear-gradient(135deg,#0a1a2a,#1a5f7a);}
+.sam-f2::before{content:"🐟";font-size:5rem;}
+.sam-f3{background:linear-gradient(135deg,#1a0a2a,#2a7f9a);}
+.sam-f3::before{content:"🐙";font-size:5rem;}
+.sam-f4{background:linear-gradient(135deg,#0a2a1a,#1a5f7a);}
+.sam-f4::before{content:"🏆";font-size:5rem;}
+.sam-s1{background:linear-gradient(135deg,#0a1a2a,#2a7f9a);}
+.sam-s1::before{content:"🌊";font-size:5rem;}
+.sam-s2{background:linear-gradient(135deg,#0a1a1a,#1a5f7a);}
+.sam-s2::before{content:"🎣";font-size:5rem;}
+.sam-s3{background:linear-gradient(135deg,#1a0a1a,#2a7f9a);}
+.sam-s3::before{content:"🌺";font-size:5rem;}
+.wav-ev1{background:linear-gradient(135deg,#1a2a0a,#4a8a2a);}
+.wav-ev1::before{content:"🔥";font-size:5rem;}
+.wav-ev2{background:linear-gradient(135deg,#0a1a0a,#2d5a1b);}
+.wav-ev2::before{content:"🌙";font-size:5rem;}
+.wav-ev3{background:linear-gradient(135deg,#1a2a1a,#4a8a2a);}
+.wav-ev3::before{content:"🎂";font-size:5rem;}
+.wav-ev4{background:linear-gradient(135deg,#0a0a1a,#2d5a1b);}
+.wav-ev4::before{content:"🎵";font-size:5rem;}
+.wav-f1{background:linear-gradient(135deg,#2a1a00,#e07558);}
+.wav-f1::before{content:"🌅";font-size:5rem;}
+.wav-f2{background:linear-gradient(135deg,#3a0a00,#e07558);}
+.wav-f2::before{content:"🌶️";font-size:5rem;}
+.wav-f3{background:linear-gradient(135deg,#0a1a0a,#4a8a2a);}
+.wav-f3::before{content:"🐟";font-size:5rem;}
+.wav-f4{background:linear-gradient(135deg,#1a1a0a,#c9952a);}
+.wav-f4::before{content:"🎁";font-size:5rem;}
+.wav-s1{background:linear-gradient(135deg,#0a1a2a,#2a7f9a);}
+.wav-s1::before{content:"🌊";font-size:5rem;}
+.wav-s2{background:linear-gradient(135deg,#0a2a1a,#4a8a2a);}
+.wav-s2::before{content:"🍹";font-size:5rem;}
+.wav-s3{background:linear-gradient(135deg,#1a0800,#e07558);}
+.wav-s3::before{content:"🔥";font-size:5rem;}
+.gallery-caption{padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--sand);line-height:1.4;}
+
+/* ===== BOOKING ===== */
+.brand-book-header{display:flex;align-items:center;gap:20px;padding:20px 30px;border-radius:12px;margin:20px;background:var(--charcoal);}
+.brand-book-header img{height:70px;object-fit:contain;}
+.kuku-header{border-left:4px solid var(--coral);}
+.samaki-header{border-left:4px solid #2a7f9a;}
+.wavuvi-header{border-left:4px solid #4a8a2a;}
+.brand-book-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--cream);letter-spacing:2px;margin-bottom:4px;}
+.brand-book-header p{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.9rem;margin:2px 0;}
+.table-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:0 20px 20px;}
+.table-type-card{background:var(--charcoal);border:2px solid rgba(201,149,42,.2);border-radius:12px;padding:20px;text-align:center;cursor:none;transition:all .3s;}
+.table-type-card:hover,.table-type-card.selected{border-color:var(--coral);background:rgba(224,117,88,.1);}
+.table-type-card.selected{border-color:var(--gold);}
+.table-icon{font-size:2.2rem;margin-bottom:10px;}
+.table-type-card h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--cream);letter-spacing:1px;margin-bottom:6px;}
+.table-type-card p{font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--sand);margin-bottom:10px;}
+.table-price{background:rgba(201,149,42,.15);border:1px solid var(--gold);color:var(--gold);padding:4px 12px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.82rem;display:inline-block;}
+.booking-form{background:var(--charcoal);margin:0 20px 30px;padding:30px;border-radius:12px;border:1px solid rgba(201,149,42,.2);}
+.booking-form h3{font-family:'Caveat',cursive;font-size:1.6rem;color:var(--gold);margin-bottom:20px;}
+.form-row{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
+.form-group{flex:1;min-width:200px;}
+.form-group.full{width:100%;}
+.form-group label{display:block;color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.85rem;margin-bottom:6px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;background:var(--dark);border:1px solid rgba(201,149,42,.3);border-radius:8px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.9rem;box-sizing:border-box;outline:none;transition:border-color .3s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--coral);}
+.form-group textarea{resize:vertical;min-height:80px;}
+.book-btn{display:block;width:100%;padding:14px;background:var(--coral);color:#fff;border:none;border-radius:10px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;cursor:none;margin-top:16px;transition:all .3s;}
+.book-btn:hover{background:var(--gold);color:var(--dark);}
+
+/* ===== MENU ===== */
+.menu-brand-header{display:flex;align-items:center;gap:20px;padding:20px 30px;margin:20px;border-radius:12px;background:linear-gradient(135deg,var(--charcoal),var(--dark));border-left:4px solid var(--coral);}
+.samaki-bg{border-left-color:#2a7f9a;}
+.wavuvi-bg{border-left-color:#4a8a2a;}
+.menu-brand-header img{height:80px;object-fit:contain;}
+.menu-brand-header p{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.95rem;font-style:italic;}
+.menu-section{padding:0 20px 10px;}
+.menu-cat{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--gold);margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(201,149,42,.25);}
+.menu-items{display:flex;flex-direction:column;gap:0;}
+.menu-item{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 0;border-bottom:1px dashed rgba(201,149,42,.1);gap:20px;}
+.menu-item:last-child{border-bottom:none;}
+.menu-item-info{flex:1;}
+.menu-name{display:block;font-family:'DM Sans',sans-serif;font-weight:700;color:var(--cream);font-size:.95rem;margin-bottom:3px;}
+.menu-desc{display:block;font-family:'DM Sans',sans-serif;color:var(--sand);font-size:.82rem;line-height:1.4;}
+.menu-price{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);white-space:nowrap;padding-top:2px;letter-spacing:1px;}
+.hot-item .menu-name{color:var(--coral);}
+.diy-item{background:rgba(201,149,42,.05);padding:14px 16px;border-radius:10px;border:1px solid rgba(201,149,42,.2)!important;margin-bottom:8px;}
+.diy-feature-banner{background:linear-gradient(90deg,var(--coral),var(--gold));color:#fff;text-align:center;padding:10px 20px;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;margin:10px 0 16px;}
+.menu-note{background:rgba(201,149,42,.08);border-left:3px solid var(--gold);padding:12px 20px;margin:10px 20px 20px;border-radius:0 8px 8px 0;font-family:'DM Sans',sans-serif;font-size:.85rem;color:var(--sand);}
+
+/* ===== LOCATIONS ===== */
+.map-container{padding:20px;}
+.pirate-map{width:100%;max-width:900px;display:block;margin:0 auto;border-radius:12px;box-shadow:0 0 40px rgba(139,90,43,.4),0 0 80px rgba(0,0,0,.5);cursor:none;}
+.map-location{transition:opacity .2s;}
+.map-location:hover{opacity:.8;}
+.location-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:30px;}
+.location-card{background:var(--charcoal);border-radius:12px;overflow:hidden;border:1px solid rgba(201,149,42,.2);}
+.loc-card-header{display:flex;align-items:center;gap:14px;padding:16px;}
+.kuku-lc{background:linear-gradient(135deg,#3a1500,#2a1000);}
+.samaki-lc{background:linear-gradient(135deg,#0a1a2a,#0a2a1a);}
+.wavuvi-lc{background:linear-gradient(135deg,#0a2a0a,#1a2a0a);}
+.loc-card-header img{height:50px;object-fit:contain;}
+.loc-card-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--cream);letter-spacing:1px;margin:0;}
+.loc-card-header span{font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--sand);}
+.loc-card-body{padding:16px;}
+.loc-detail{display:flex;gap:12px;margin-bottom:12px;}
+.loc-detail>span{font-size:1.2rem;flex-shrink:0;}
+.loc-detail strong{display:block;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.85rem;margin-bottom:2px;}
+.loc-detail p{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.82rem;margin:0;line-height:1.4;}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:20px;}
+.contact-card{background:var(--charcoal);border-radius:12px;overflow:hidden;border:1px solid rgba(201,149,42,.2);}
+.hq-card{border-color:var(--gold);}
+.contact-card-header{padding:20px;text-align:center;background:var(--dark);}
+.contact-card-header img{height:60px;object-fit:contain;margin-bottom:10px;}
+.contact-card-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--cream);letter-spacing:1px;margin:0 0 4px;}
+.contact-card-header p{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.82rem;margin:0;}
+.contact-details{padding:16px;}
+.contact-row{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;}
+.contact-row>span{font-size:1.2rem;flex-shrink:0;}
+.contact-row strong{display:block;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.85rem;margin-bottom:2px;}
+.contact-row p,.contact-row a{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.82rem;margin:0;text-decoration:none;}
+.contact-row a:hover{color:var(--coral);}
+.review-section{padding:20px 30px;max-width:800px;margin:0 auto;}
+.review-section h2{font-family:'Caveat',cursive;font-size:2rem;color:var(--gold);text-align:center;margin-bottom:8px;}
+.review-sub{font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--sand);text-align:center;margin-bottom:24px;line-height:1.5;}
+.review-form{background:var(--charcoal);padding:28px;border-radius:12px;border:1px solid rgba(201,149,42,.2);}
+.star-rating{display:flex;gap:8px;font-size:2.2rem;cursor:none;}
+.star{color:rgba(201,149,42,.3);transition:color .2s;cursor:none;}
+.star.active{color:var(--gold);}
+
+/* ===== ORDER ===== */
+.order-hero{padding-bottom:0;}
+.diy-hero-banner{background:linear-gradient(135deg,#1a3a0a,#2d5a1b,#4a8a2a);border-radius:12px;padding:24px 30px;margin:20px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:2px solid var(--gold);}
+.diy-hero-text h2{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);letter-spacing:2px;margin-bottom:6px;}
+.diy-hero-text p{color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.9rem;margin-bottom:12px;}
+.diy-cta{background:var(--coral);color:#fff;border:none;padding:10px 24px;border-radius:20px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;cursor:none;transition:all .3s;}
+.diy-cta:hover{background:var(--gold);color:var(--dark);}
+.diy-bag-icons{font-size:2rem;letter-spacing:4px;}
+.order-brand-info{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--charcoal);margin:16px 20px;border-radius:10px;border-left:4px solid var(--coral);}
+.samaki-order{border-left-color:#2a7f9a;}
+.wavuvi-order{border-left-color:#4a8a2a;}
+.order-brand-info img{height:55px;object-fit:contain;}
+.order-brand-info h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--cream);letter-spacing:1px;margin-bottom:4px;}
+.order-brand-info p{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.82rem;margin:0;}
+.order-section{padding:0 20px 10px;}
+.order-cat{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--gold);margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(201,149,42,.25);}
+.order-items{display:flex;flex-direction:column;gap:0;}
+.order-item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px dashed rgba(201,149,42,.1);}
+.order-item-details{flex:1;}
+.order-name{display:block;font-family:'DM Sans',sans-serif;font-weight:700;color:var(--cream);font-size:.95rem;margin-bottom:3px;}
+.order-desc{display:block;font-family:'DM Sans',sans-serif;color:var(--sand);font-size:.82rem;line-height:1.4;}
+.order-item-action{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;}
+.order-price{font-family:'Bebas Neue',sans-serif;font-size:.95rem;color:var(--gold);white-space:nowrap;letter-spacing:1px;}
+.add-btn{background:var(--coral);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:1.3rem;cursor:none;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+.add-btn:hover{background:var(--gold);color:var(--dark);transform:scale(1.1);}
+.new-item .order-name{color:var(--coral);}
+.new-badge{background:var(--coral);color:#fff;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px;}
+.diy-bags-section{background:rgba(74,138,42,.08);border:1px solid rgba(74,138,42,.3);margin:16px 20px;padding:20px;border-radius:12px;}
+.diy-section-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);letter-spacing:2px;margin-bottom:6px;}
+.diy-section-header p{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.88rem;line-height:1.5;margin-bottom:16px;}
+.diy-order-items{gap:12px!important;}
+.diy-order-item{background:rgba(201,149,42,.05);border:1px solid rgba(201,149,42,.2)!important;border-radius:10px;padding:14px;}
+.diy-order-item{border-bottom:1px solid rgba(201,149,42,.2)!important;}
+.diy-bag-visual{font-size:2.5rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:50px;}
+.diy-makes{display:block;color:var(--coral);font-family:'DM Sans',sans-serif;font-size:.78rem;margin-top:4px;}
+.bundle-item{background:rgba(201,149,42,.1)!important;border-color:var(--gold)!important;}
+.bundle-badge{background:var(--gold);color:var(--dark);}
+.diy-btn{background:var(--gold)!important;}
+.diy-btn:hover{background:var(--coral)!important;color:#fff!important;}
+.order-cart-preview{background:var(--charcoal);margin:20px;padding:20px;border-radius:12px;border:2px solid rgba(201,149,42,.3);}
+.order-cart-preview h4{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--gold);margin-bottom:12px;}
+#cart-items-display{font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--sand);min-height:30px;}
+.cart-total{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--cream);margin:12px 0;letter-spacing:1px;}
+.cart-total span{color:var(--gold);}
+.checkout-btn{width:100%;padding:12px;background:var(--gold);color:var(--dark);border:none;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;cursor:none;transition:all .3s;}
+.checkout-btn:hover{background:var(--coral);color:#fff;}
+
+/* ===== CAREERS ===== */
+.careers-intro{max-width:700px;margin:0 auto 20px;padding:20px 30px;text-align:center;}
+.careers-intro p{font-family:'DM Sans',sans-serif;color:var(--sand);font-size:.95rem;line-height:1.6;}
+.careers-brand-header{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--charcoal);margin:16px 20px;border-radius:10px;border-left:4px solid var(--coral);}
+.careers-brand-header img{height:55px;object-fit:contain;}
+.careers-brand-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--cream);letter-spacing:1px;margin-bottom:4px;}
+.careers-brand-header p{color:var(--sand);font-family:'DM Sans',sans-serif;font-size:.82rem;margin:0;}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0 20px 20px;}
+.job-card{background:var(--charcoal);border-radius:12px;padding:22px;border:1px solid rgba(201,149,42,.2);transition:border-color .3s;}
+.job-card:hover{border-color:var(--coral);}
+.job-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.job-emoji{font-size:2rem;}
+.job-header h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--cream);letter-spacing:1px;margin:0 0 4px;}
+.job-type{font-family:'DM Sans',sans-serif;font-size:.75rem;padding:3px 10px;border-radius:12px;}
+.full-time{background:rgba(224,117,88,.2);color:var(--coral);}
+.part-time{background:rgba(201,149,42,.2);color:var(--gold);}
+.job-desc{font-family:'DM Sans',sans-serif;color:var(--sand);font-size:.85rem;line-height:1.5;margin-bottom:12px;}
+.job-skills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.job-skills span{background:rgba(201,149,42,.1);border:1px solid rgba(201,149,42,.3);color:var(--gold);font-family:'DM Sans',sans-serif;font-size:.75rem;padding:3px 10px;border-radius:12px;}
+.apply-btn{width:100%;padding:10px;background:transparent;border:2px solid var(--coral);color:var(--coral);border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;cursor:none;transition:all .3s;}
+.apply-btn:hover{background:var(--coral);color:#fff;}
+.careers-footer-note{background:var(--charcoal);margin:20px;padding:20px 24px;border-radius:12px;border-left:4px solid var(--gold);text-align:center;}
+.careers-footer-note p{font-family:'DM Sans',sans-serif;color:var(--sand);font-size:.9rem;margin:4px 0;}
+.careers-footer-note a{color:var(--coral);}
+
+/* ===== EVENTS ===== */
+.events-timeline{display:flex;flex-direction:column;gap:20px;padding:20px;}
+.event-card{display:flex;gap:20px;background:var(--charcoal);border-radius:12px;overflow:hidden;border:1px solid rgba(201,149,42,.2);transition:transform .3s;}
+.event-card:hover{transform:translateY(-2px);}
+.kuku-event{border-left:4px solid var(--coral);}
+.samaki-event{border-left:4px solid #2a7f9a;}
+.wavuvi-event{border-left:4px solid #4a8a2a;}
+.big-event{border-width:2px;box-shadow:0 0 20px rgba(201,149,42,.2);}
+.event-date-badge{min-width:70px;padding:16px 10px;background:rgba(201,149,42,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex-shrink:0;}
+.kuku-badge{background:rgba(224,117,88,.15);}
+.samaki-badge{background:rgba(42,127,154,.15);}
+.birthday-badge{background:rgba(201,149,42,.25);}
+.event-month{font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--gold);letter-spacing:2px;}
+.event-day{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--cream);line-height:1;}
+.event-details{padding:16px 16px 16px 0;flex:1;}
+.event-brand-tag{font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:12px;display:inline-block;margin-bottom:8px;}
+.kuku-tag{background:rgba(224,117,88,.15);color:var(--coral);}
+.samaki-tag{background:rgba(42,127,154,.15);color:#4ab0d0;}
+.wavuvi-tag{background:rgba(74,138,42,.15);color:#7fc05a;}
+.event-details h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--cream);letter-spacing:1px;margin:0 0 8px;}
+.event-desc{font-family:'DM Sans',sans-serif;color:var(--sand);font-size:.85rem;line-height:1.5;margin-bottom:10px;}
+.dj-lineup{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.lineup-label{font-family:'DM Sans',sans-serif;color:var(--gold);font-size:.82rem;font-weight:700;}
+.dj-name{background:rgba(201,149,42,.1);border:1px solid rgba(201,149,42,.3);color:var(--gold);font-family:'Caveat',cursive;font-size:.95rem;padding:3px 10px;border-radius:12px;}
+.event-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.event-meta span{font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--sand);}
+.event-book-btn{background:transparent;border:1px solid var(--coral);color:var(--coral);padding:8px 18px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.85rem;cursor:none;transition:all .3s;}
+.event-book-btn:hover{background:var(--coral);color:#fff;}
+.brand-events-filter{padding:10px 20px 0;}
+.brand-filter-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.brand-filter-header img{height:45px;object-fit:contain;}
+.brand-filter-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--cream);letter-spacing:1px;}
+
+@media(max-width:640px){
+.event-card{flex-direction:column;gap:0;}
+.event-date-badge{flex-direction:row;gap:8px;padding:12px 16px;min-width:unset;}
+.event-day{font-size:1.5rem;}
+.event-details{padding:12px 14px;}
+.gallery-grid{grid-template-columns:1fr;}
+.gallery-card.wide,.gallery-card.tall{grid-column:unset;grid-row:unset;}
+.gallery-img{height:180px;}
+.table-types{grid-template-columns:1fr;}
+.diy-hero-banner{flex-direction:column;text-align:center;}
+.job-grid{grid-template-columns:1fr;}
+.contact-grid{grid-template-columns:1fr;}
+.location-cards{grid-template-columns:1fr;}
+.brand-book-header{flex-direction:column;text-align:center;}
+.form-row{flex-direction:column;}
+}
+
+
+</style>
+</head>
+<body>
+<div class="site-wrapper">
+
+<!-- Custom Cursor -->
+<svg class="cursor" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="16" y1="2" x2="16" y2="30" stroke="#e07558" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="16" cy="28" rx="4" ry="2" fill="#c9952a" opacity="0.7"/>
+  <path d="M9 19 L16 2 L23 19 L16 17 Z" fill="#e07558" opacity="0.9"/>
+  <line x1="7" y1="15" x2="25" y2="15" stroke="#c9952a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="5" y1="18" x2="27" y2="18" stroke="#c9952a" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+  <circle cx="16" cy="28" r="1.5" fill="#e07558"/>
+</svg>
+<div class="cursor-dot"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="https://static.wixstatic.com/media/8acafd_b056b2e92c514796a27ae9fe347e6f14~mv2.png" alt="KWG" onclick="showPage('home')" style="cursor:none">
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home');return false;" id="nav-home" class="active">Nyumbani</a>
+      <a href="#" onclick="showPage('gallery');return false;" id="nav-gallery">Gallery</a>
+      <a href="#" onclick="showPage('menu');return false;" id="nav-menu">Menu</a>
+      <a href="#" onclick="showPage('order');return false;" id="nav-order">Order</a>
+      <a href="#" onclick="showPage('events');return false;" id="nav-events">Events</a>
+      <a href="#" onclick="showPage('locations');return false;" id="nav-locations">Locations</a>
+      <a href="#" onclick="showPage('careers');return false;" id="nav-careers">Careers</a>
+      <a href="#" onclick="showPage('contact');return false;" id="nav-contact">Contact</a>
+      <a href="#" onclick="showPage('book');return false;" id="nav-book" class="nav-cta">Book Now!</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ====================================================
+     HOME / ABOUT PAGE
+==================================================== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="tagline-sub">✦ DAR ES SALAAM'S FINEST HOSPITALITY FAMILY ✦</div>
+    <div class="tagline-main">EAT. DRINK.<br><span>LIVE.</span></div>
+    <div class="tagline-desc">"Maisha ni mafupi — kaa, kula, cheka nawe!" 🌊</div>
+    <div style="font-family:var(--font-hand);font-size:14px;color:rgba(212,184,150,0.45);margin-top:6px;position:relative;z-index:2">(Life is short — sit, eat, laugh with us! WiFi password? That's for paying customers only. Sorry. Not sorry.)</div>
+    <div class="hero-kwg-logo">
+      <img src="https://static.wixstatic.com/media/8acafd_b056b2e92c514796a27ae9fe347e6f14~mv2.png" alt="Kalito's Way Group">
+    </div>
+    <div class="brand-trio">
+      <div class="brand-card light-logo">
+        <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+        <h3>KUKUKUKU</h3>
+        <p>Where the chicken rules the roost — and the vibes rule the night</p>
+      </div>
+      <div class="brand-card light-logo">
+        <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+        <h3>SAMAKI²</h3>
+        <p>Fish &amp; more. Fresh from the ocean. Straight to your heart</p>
+      </div>
+      <div class="brand-card light-logo">
+        <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+        <h3>WAVUVI KEMPU</h3>
+        <p>Beach life done right. Sand between toes, drink in hand</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="section-title">KUHUSU <span>SISI</span></div>
+    <div class="section-subtitle">✦ About Kalito's Way Group ✦</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Kalito's Way Group is Dar es Salaam's most authentic hospitality family — three incredible brands, one unstoppable vision: to give Tanzanians and visitors alike the kind of experiences that stick to your ribs and warm your soul.</p>
+        <p>We started small. Real small. Like, <em>"borrowed-my-mama's-sufuria"</em> small. But Karlos had a dream bigger than Mount Kilimanjaro, and with pure heart, relentless hustle, and the best damn grilled chicken this side of the Indian Ocean — KWG was born.</p>
+        <div class="highlight">"If your food doesn't make people close their eyes when they eat, you're doing it wrong." — Karlos</div>
+        <p>Today, across three iconic brands, we serve hundreds of happy bellies every day. Swahili soul in every bite, coastal vibes in every sip, and laughter in every corner. That's the Kalito's Way.</p>
+        <p>From Msasani Peninsula to Kunduchi Beach and the waterfront in between — wherever you find an X on our map, you'll find food made with real love, drinks mixed with real skill, and people who genuinely want you to have a great time.</p>
+      </div>
+      <div class="founder-badge">
+        <div class="fi">👨🏿‍🍳</div>
+        <h3>KARLOS</h3>
+        <p>Founder &amp; Chief Vibe Officer</p>
+        <div class="founder-desc">A Dar es Salaam native with fire in his belly and salt in his blood. Karlos grew up on the coast, learning that food is love, shared meals are magic, and good music fixes everything else.<br><br>He's the reason your chicken tastes like a hug. He's the reason the cocktails hit just right. He's the reason you keep coming back.</div>
+        <div class="founder-quote">"Karibu daima. Always welcome." 🤝</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="max-width:1100px;margin:20px auto 30px"></div>
+
+  <div class="section" style="padding-top:0">
+    <div class="section-title">OUR <span>BRANDS</span></div>
+    <div class="section-subtitle">Three flavours. One family. Zero bad vibes.</div>
+    <div class="brand-detail-grid">
+      <div class="brand-detail-card">
+        <div class="card-header light">
+          <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+        </div>
+        <div class="card-body">
+          <h4>KUKUKUKU</h4>
+          <p>Named after the sound of chicken feet in the sand (also what chickens say when startled, which is basically every customer's reaction when they taste the food), Kukukuku is Dar's beloved spot for grilled chicken, local bites, and seriously good times.</p>
+          <p>Started in 2019, it became an instant favourite — the kind of place where you plan to stay one hour and leave three hours later, absolutely zero regrets, and all your friends on WhatsApp asking "where is that place?"</p>
+          <span class="tag">🍗 Grilled Chicken</span>
+          <span class="tag">🥘 Local Dishes</span>
+          <span class="tag">🎵 Live Music</span>
+          <span class="tag">🌙 Night Vibes</span>
+        </div>
+      </div>
+      <div class="brand-detail-card">
+        <div class="card-header light">
+          <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+        </div>
+        <div class="card-body">
+          <h4>SAMAKI² – FISH &amp; MORE</h4>
+          <p>Samaki Samaki — fish squared, because one serving is never enough — celebrates Tanzania's incredible coastal bounty. Fresh catches, Swahili-spiced preparations, and a menu that proves seafood doesn't have to be boring or expensive.</p>
+          <p>Karlos built this with one rule: if it isn't fresh enough to slap someone, we don't serve it. (Please don't test this rule in person. We're serious about both the freshness and the slapping.)</p>
+          <span class="tag">🐟 Fresh Fish</span>
+          <span class="tag">🦐 Grilled Prawns</span>
+          <span class="tag">🌊 Ocean Vibes</span>
+          <span class="tag">🥥 Coconut Everything</span>
+        </div>
+      </div>
+      <div class="brand-detail-card">
+        <div class="card-header light">
+          <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+        </div>
+        <div class="card-body">
+          <h4>WAVUVI KEMPU</h4>
+          <p>Wavuvi Kempu (Fisherman's Camp) is where beach life meets barefoot luxury. Est. 2022 — the newest member of the KWG family and already the most addictive.</p>
+          <p>This is Karlos's ode to the Indian Ocean and the fishermen who wake before dawn so your plate is full by noon. Cocktails, sunsets, fresh air, and the sound of waves — that's the deal. No shoes required. No bad moods allowed. No exceptions.</p>
+          <span class="tag">🌅 Sunset Views</span>
+          <span class="tag">🍹 Cocktails</span>
+          <span class="tag">⚓ Beach Life</span>
+          <span class="tag">🎧 DJ Nights</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kwg-joke">🌴 Swahili lesson: "Nimeshiba" = I'm full. You'll say this a lot here. "Bado kidogo" = Just a little more. You'll say this even more. 🌴</div>
+
+  <footer>
+    <div class="footer-logos">
+      <img src="https://static.wixstatic.com/media/8acafd_b056b2e92c514796a27ae9fe347e6f14~mv2.png" alt="KWG">
+      <img class="light" src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+      <img class="light" src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+      <img class="light" src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+    </div>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home');return false;">Home</a>
+      <a href="#" onclick="showPage('gallery');return false;">Gallery</a>
+      <a href="#" onclick="showPage('book');return false;">Book</a>
+      <a href="#" onclick="showPage('menu');return false;">Menu</a>
+      <a href="#" onclick="showPage('order');return false;">Order</a>
+      <a href="#" onclick="showPage('contact');return false;">Contact</a>
+    </div>
+    <p>© 2025 Kalito's Way Group. Made with 🌶️ in Dar es Salaam, Tanzania.<br>
+    "If you ate with us today — asante sana! See you tomorrow. We know you'll be back."</p>
+  </footer>
+</div>
+
+
+<!-- ========== GALLERY PAGE ========== -->
+<div class="page" id="page-gallery">
+  <div class="page-hero">
+    <h1 class="page-title">📸 PICHA ZETU</h1>
+    <p class="page-sub">Our Gallery — proof that it really happened (and that you should have been there)</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('gallery','kuku')">🐔 Kukukuku</button>
+    <button class="tab-btn" onclick="switchTab('gallery','samaki')">🐟 Samaki Samaki</button>
+    <button class="tab-btn" onclick="switchTab('gallery','wavuvi')">⚓ Wavuvi Kempu</button>
+  </div>
+
+  <!-- KUKUKUKU GALLERY -->
+  <div class="tab-content active" id="gallery-kuku">
+    <div class="gallery-section-title">🔥 Kukukuku — Where Every Night is Braai Night</div>
+    <div class="gallery-sub-tabs">
+      <button class="sub-tab active" onclick="switchSubTab('g-kuku','events')">🎉 Events</button>
+      <button class="sub-tab" onclick="switchSubTab('g-kuku','food')">🍗 Food</button>
+      <button class="sub-tab" onclick="switchSubTab('g-kuku','spaces')">🏠 The Space</button>
+    </div>
+    <div class="sub-content active" id="g-kuku-events">
+      <div class="gallery-grid">
+        <div class="gallery-card tall">
+          <div class="gallery-img kuku-ev1"></div>
+          <div class="gallery-caption">🎧 DJ Night Vol.8 — The one where nobody went home before 3am</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-ev2"></div>
+          <div class="gallery-caption">🥁 Live Band Fridays — Marimba & Diva Shani tore it down</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-ev3"></div>
+          <div class="gallery-caption">🏆 VIP Night — Velvet ropes, cold drinks, hot plates</div>
+        </div>
+        <div class="gallery-card wide">
+          <div class="gallery-img kuku-ev4"></div>
+          <div class="gallery-caption">🎂 Kukukuku 2nd Birthday Bash — 400 people, 200kg of kuku, zero leftovers</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-ev5"></div>
+          <div class="gallery-caption">🌙 Ramadhan Special Night — Community, food & good vibes</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-content" id="g-kuku-food">
+      <div class="gallery-grid">
+        <div class="gallery-card tall">
+          <div class="gallery-img kuku-f1"></div>
+          <div class="gallery-caption">🔥 Kuku Mzima on the grill — the full bird, the full experience</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-f2"></div>
+          <div class="gallery-caption">🍗 Wings Platter x10 — sauced, spiced, dangerous</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-f3"></div>
+          <div class="gallery-caption">🥩 Mishkaki — skewered, charcoaled, perfected</div>
+        </div>
+        <div class="gallery-card wide">
+          <div class="gallery-img kuku-f4"></div>
+          <div class="gallery-caption">🍚 Biryani Special — every grain of rice is working overtime</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-f5"></div>
+          <div class="gallery-caption">🌶️ Our secret sauce. No, we won't tell you what's in it</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-content" id="g-kuku-spaces">
+      <div class="gallery-grid">
+        <div class="gallery-card wide tall">
+          <div class="gallery-img kuku-s1"></div>
+          <div class="gallery-caption">🏠 The main floor — where Msasani comes to eat</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-s2"></div>
+          <div class="gallery-caption">👑 VIP Section — same great food, extra privacy</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img kuku-s3"></div>
+          <div class="gallery-caption">🔥 The open grill — the scent alone will bring you in</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMAKI GALLERY -->
+  <div class="tab-content" id="gallery-samaki">
+    <div class="gallery-section-title">🌊 Samaki Samaki — The Ocean on Your Plate</div>
+    <div class="gallery-sub-tabs">
+      <button class="sub-tab active" onclick="switchSubTab('g-samaki','events')">🎉 Events</button>
+      <button class="sub-tab" onclick="switchSubTab('g-samaki','food')">🦐 Food</button>
+      <button class="sub-tab" onclick="switchSubTab('g-samaki','spaces')">🌊 The Space</button>
+    </div>
+    <div class="sub-content active" id="g-samaki-events">
+      <div class="gallery-grid">
+        <div class="gallery-card wide">
+          <div class="gallery-img sam-ev1"></div>
+          <div class="gallery-caption">☀️ Seafood Sunday Brunch — sold out every single week (pole sana)</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img sam-ev2"></div>
+          <div class="gallery-caption">🎣 Fisherman's Feast Night — catch of the day, literally</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img sam-ev3"></div>
+          <div class="gallery-caption">🍷 Chef's Table — 10 seats, 7 courses, unforgettable</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img sam-ev4"></div>
+          <div class="gallery-caption">🌅 Waterfront Dinner Series — as romantic as Dar gets</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-content" id="g-samaki-food">
+      <div class="gallery-grid">
+        <div class="gallery-card tall">
+          <div class="gallery-img sam-f1"></div>
+          <div class="gallery-caption">🦐 Kamba wa Nazi — prawns in coconut sauce, pure magic</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img sam-f2"></div>
+          <div class="gallery-caption">🐟 Whole Grilled Samaki — the star of every table</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img sam-f3"></div>
+          <div class="gallery-caption">🐙 Pweza wa Kupaka — octopus, coconut milk, patience</div>
+        </div>
+        <div class="gallery-card wide">
+          <div class="gallery-img sam-f4"></div>
+          <div class="gallery-caption">🏆 The Seafood Platter — for when "I'll just have a little" isn't an option</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-content" id="g-samaki-spaces">
+      <div class="gallery-grid">
+        <div class="gallery-card wide tall">
+          <div class="gallery-img sam-s1"></div>
+          <div class="gallery-caption">🌊 Waterfront terrace — you can smell the ocean before you sit down</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img sam-s2"></div>
+          <div class="gallery-caption">🎣 The open kitchen — nothing to hide when your fish is this fresh</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img sam-s3"></div>
+          <div class="gallery-caption">🌺 Private dining room — for the special occasions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAVUVI GALLERY -->
+  <div class="tab-content" id="gallery-wavuvi">
+    <div class="gallery-section-title">🌅 Wavuvi Kempu — Where the Beach Never Ends</div>
+    <div class="gallery-sub-tabs">
+      <button class="sub-tab active" onclick="switchSubTab('g-wavuvi','events')">🎉 Events</button>
+      <button class="sub-tab" onclick="switchSubTab('g-wavuvi','food')">🍹 Drinks & Bites</button>
+      <button class="sub-tab" onclick="switchSubTab('g-wavuvi','spaces')">🏖️ The Beach</button>
+    </div>
+    <div class="sub-content active" id="g-wavuvi-events">
+      <div class="gallery-grid">
+        <div class="gallery-card wide">
+          <div class="gallery-img wav-ev1"></div>
+          <div class="gallery-caption">🔥 Sunset Sessions — DJs, sand between your toes, liquid courage</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img wav-ev2"></div>
+          <div class="gallery-caption">🌙 Beach Bonfire Night — the flames and the music, perfectly matched</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img wav-ev3"></div>
+          <div class="gallery-caption">🎂 Wavuvi 1st Birthday — The party that started legends</div>
+        </div>
+        <div class="gallery-card tall">
+          <div class="gallery-img wav-ev4"></div>
+          <div class="gallery-caption">🎵 Taarab Night — the Indian Ocean serenading you</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-content" id="g-wavuvi-food">
+      <div class="gallery-grid">
+        <div class="gallery-card tall">
+          <div class="gallery-img wav-f1"></div>
+          <div class="gallery-caption">🌅 Wavuvi Sunset Cocktail — the one that matches the sky</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img wav-f2"></div>
+          <div class="gallery-caption">🌶️ Kempu Kali — for those who like it spicy (you know who you are)</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img wav-f3"></div>
+          <div class="gallery-caption">🐟 Beach Bites — light snacks, big flavors, sandy fingers welcome</div>
+        </div>
+        <div class="gallery-card wide">
+          <div class="gallery-img wav-f4"></div>
+          <div class="gallery-caption">🎁 DIY Cocktail Bags — take the party home, we trust you</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-content" id="g-wavuvi-spaces">
+      <div class="gallery-grid">
+        <div class="gallery-card wide tall">
+          <div class="gallery-img wav-s1"></div>
+          <div class="gallery-caption">🌊 Kunduchi Beach — our front garden. 7km of it</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img wav-s2"></div>
+          <div class="gallery-caption">🍹 The bar — the most important piece of furniture on the beach</div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img wav-s3"></div>
+          <div class="gallery-caption">🔥 Bonfire pit — where strangers become friends</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kwg-joke">📸 Pro tip: The lighting at Wavuvi Kempu makes everyone look 10x more attractive. This is not an accident. You're welcome. 📸</div>
+</div>
+
+<!-- ========== BOOK NOW PAGE ========== -->
+<div class="page" id="page-book">
+  <div class="page-hero">
+    <h1 class="page-title">🪑 HIFADHI MEZA YAKO</h1>
+    <p class="page-sub">Reserve your seat — because "we'll just show up" doesn't always work here (pole sana)</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('book','kuku')">🐔 Kukukuku</button>
+    <button class="tab-btn" onclick="switchTab('book','samaki')">🐟 Samaki Samaki</button>
+    <button class="tab-btn" onclick="switchTab('book','wavuvi')">⚓ Wavuvi Kempu</button>
+  </div>
+
+  <!-- BOOK KUKUKUKU -->
+  <div class="tab-content active" id="book-kuku">
+    <div class="brand-book-header kuku-header">
+      <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+      <div>
+        <h2>Book at Kukukuku</h2>
+        <p>Msasani Peninsula • Open daily from 12pm till late</p>
+        <p style="font-style:italic;opacity:0.8;">"Tables fill fast on weekends. We warned you."</p>
+      </div>
+    </div>
+    <div class="table-types">
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Regular Table">
+        <div class="table-icon">🍽️</div>
+        <h4>Regular Table</h4>
+        <p>Up to 4 guests • Standard seating • Full menu access</p>
+        <div class="table-price">Free to book</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Large Group">
+        <div class="table-icon">👨‍👩‍👧‍👦</div>
+        <h4>Large Group</h4>
+        <p>5–12 guests • Long table • Full menu access</p>
+        <div class="table-price">Free to book</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="VIP Table">
+        <div class="table-icon">👑</div>
+        <h4>VIP Table</h4>
+        <p>2–6 guests • Private section • Bottle service available • Dedicated server</p>
+        <div class="table-price">TSh 50,000 min spend</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="VIP Package">
+        <div class="table-icon">🎉</div>
+        <h4>VIP Package</h4>
+        <p>Up to 10 guests • Private table • Welcome drinks • 2 platters included</p>
+        <div class="table-price">TSh 200,000</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Birthday Special">
+        <div class="table-icon">🎂</div>
+        <h4>Birthday Special</h4>
+        <p>Up to 20 guests • Decorated table • Cake service • DJ dedication</p>
+        <div class="table-price">TSh 350,000</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Full Buyout">
+        <div class="table-icon">🏆</div>
+        <h4>Full Venue Hire</h4>
+        <p>Entire restaurant • Custom setup • Events & private parties</p>
+        <div class="table-price">Call us to discuss</div>
+      </div>
+    </div>
+    <div class="booking-form" id="kuku-form">
+      <h3>📋 Complete Your Booking</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" placeholder="Jina lako...">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="+255 ...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <select>
+            <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+            <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+            <option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option>
+            <option>9:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Number of Guests *</label>
+          <input type="number" placeholder="Wangapi?" min="1" max="200">
+        </div>
+        <div class="form-group">
+          <label>Table Type</label>
+          <input type="text" id="kuku-table-type" placeholder="Select from above" readonly>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Special Requests / Maombi Maalum</label>
+        <textarea placeholder="Any allergies, decorations, special occasions? Sema tu..."></textarea>
+      </div>
+      <button class="book-btn" onclick="submitBooking('Kukukuku')">🐔 Confirm Booking at Kukukuku</button>
+    </div>
+  </div>
+
+  <!-- BOOK SAMAKI -->
+  <div class="tab-content" id="book-samaki">
+    <div class="brand-book-header samaki-header">
+      <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+      <div>
+        <h2>Book at Samaki Samaki</h2>
+        <p>Waterfront, Dar es Salaam • Open daily from 11am</p>
+        <p style="font-style:italic;opacity:0.8;">"Sunday brunch books 2 weeks ahead. Facts."</p>
+      </div>
+    </div>
+    <div class="table-types">
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Regular Table">
+        <div class="table-icon">🍽️</div>
+        <h4>Regular Table</h4>
+        <p>Up to 4 guests • Indoor or terrace • Full seafood menu</p>
+        <div class="table-price">Free to book</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Terrace Table">
+        <div class="table-icon">🌊</div>
+        <h4>Terrace / Waterfront</h4>
+        <p>2–6 guests • Ocean view • Romantic setting • Priority seating</p>
+        <div class="table-price">Free to book</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="VIP Table">
+        <div class="table-icon">👑</div>
+        <h4>VIP Table</h4>
+        <p>2–8 guests • Private corner • Champagne on arrival</p>
+        <div class="table-price">TSh 80,000 min spend</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Chef's Table">
+        <div class="table-icon">👨‍🍳</div>
+        <h4>Chef's Table</h4>
+        <p>Max 10 guests • 7-course tasting menu • Direct from the kitchen</p>
+        <div class="table-price">TSh 150,000 per person</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Sunday Brunch Package">
+        <div class="table-icon">☀️</div>
+        <h4>Sunday Brunch Package</h4>
+        <p>Up to 8 guests • Brunch menu + 2 drinks included • Live cooking station</p>
+        <div class="table-price">TSh 55,000 per person</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Private Event">
+        <div class="table-icon">🎊</div>
+        <h4>Private Dining Room</h4>
+        <p>Up to 30 guests • Full venue with terrace access • Custom menu</p>
+        <div class="table-price">Call us to discuss</div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <h3>📋 Complete Your Booking</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" placeholder="Jina lako...">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="+255 ...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <select>
+            <option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+            <option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+            <option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option>
+            <option>8:00 PM</option><option>9:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Number of Guests *</label>
+          <input type="number" placeholder="Wangapi?" min="1" max="200">
+        </div>
+        <div class="form-group">
+          <label>Table Type</label>
+          <input type="text" id="samaki-table-type" placeholder="Select from above" readonly>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Special Requests / Maombi Maalum</label>
+        <textarea placeholder="Allergies, celebrations, dietary needs? Sema tu..."></textarea>
+      </div>
+      <button class="book-btn" onclick="submitBooking('Samaki Samaki')">🐟 Confirm Booking at Samaki Samaki</button>
+    </div>
+  </div>
+
+  <!-- BOOK WAVUVI -->
+  <div class="tab-content" id="book-wavuvi">
+    <div class="brand-book-header wavuvi-header">
+      <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+      <div>
+        <h2>Book at Wavuvi Kempu</h2>
+        <p>Kunduchi Beach • Open from 3pm daily, weekends from 12pm</p>
+        <p style="font-style:italic;opacity:0.8;">"The beach is always ready. The question is: are you?"</p>
+      </div>
+    </div>
+    <div class="table-types">
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Beach Spot">
+        <div class="table-icon">🏖️</div>
+        <h4>Beach Spot</h4>
+        <p>2–6 guests • Sandy seating • Full drinks menu • Barefoot welcome</p>
+        <div class="table-price">Free to book</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Sunset Table">
+        <div class="table-icon">🌅</div>
+        <h4>Sunset Table</h4>
+        <p>2–4 guests • Prime ocean-facing spot • Reserved from 5pm</p>
+        <div class="table-price">TSh 30,000 min spend</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="VIP Beach Cabana">
+        <div class="table-icon">👑</div>
+        <h4>VIP Beach Cabana</h4>
+        <p>Up to 8 guests • Private canopy • Bottle service • Personal server</p>
+        <div class="table-price">TSh 150,000 min spend</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Bonfire Package">
+        <div class="table-icon">🔥</div>
+        <h4>Bonfire Package</h4>
+        <p>Up to 15 guests • Private bonfire pit • BBQ platter • DJ set</p>
+        <div class="table-price">TSh 400,000</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Sunset Sessions VIP">
+        <div class="table-icon">🎧</div>
+        <h4>Sunset Sessions VIP Entry</h4>
+        <p>2 guests • Front-of-stage • 2 cocktails • Access to DJ deck</p>
+        <div class="table-price">TSh 60,000</div>
+      </div>
+      <div class="table-type-card" onclick="selectTableType(this)" data-type="Beach Buyout">
+        <div class="table-icon">🎊</div>
+        <h4>Full Beach Buyout</h4>
+        <p>Weddings, corporate events, private parties • Entire venue</p>
+        <div class="table-price">Call us to discuss</div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <h3>📋 Complete Your Booking</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" placeholder="Jina lako...">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="+255 ...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <select>
+            <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+            <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+            <option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option>
+            <option>9:00 PM</option><option>10:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Number of Guests *</label>
+          <input type="number" placeholder="Wangapi?" min="1" max="500">
+        </div>
+        <div class="form-group">
+          <label>Table / Booking Type</label>
+          <input type="text" id="wavuvi-table-type" placeholder="Select from above" readonly>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Special Requests / Maombi Maalum</label>
+        <textarea placeholder="Beach wedding? Corporate event? Birthday? Tell us everything..."></textarea>
+      </div>
+      <button class="book-btn" onclick="submitBooking('Wavuvi Kempu')">⚓ Confirm Booking at Wavuvi Kempu</button>
+    </div>
+  </div>
+
+  <div class="kwg-joke">⚠️ Disclaimer: Booking a table does NOT guarantee you will leave on time. We take zero responsibility for what happens when the music is good and the food is great. Karibu! ⚠️</div>
+</div>
+
+
+<!-- ========== MENU PAGE ========== -->
+<div class="page" id="page-menu">
+  <div class="page-hero">
+    <h1 class="page-title">🍽️ ORODHA YA CHAKULA</h1>
+    <p class="page-sub">Our menus — handpicked, hand-grilled, hand-delivered to your table with love (and sometimes with attitude, but it's the fun kind)</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('menu','kuku')">🐔 Kukukuku</button>
+    <button class="tab-btn" onclick="switchTab('menu','samaki')">🐟 Samaki Samaki</button>
+    <button class="tab-btn" onclick="switchTab('menu','wavuvi')">⚓ Wavuvi Kempu</button>
+  </div>
+
+  <!-- KUKUKUKU MENU -->
+  <div class="tab-content active" id="menu-kuku">
+    <div class="menu-brand-header">
+      <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+      <p>Est. in Msasani. Grilled with fire. Served with no apologies.</p>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🔥 KUKU (Chicken)</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Kuku Mzima</span>
+            <span class="menu-desc">The whole bird. Marinated overnight. Charcoal-grilled to perfection. Comes with kachumbari, chips or wali</span>
+          </div>
+          <span class="menu-price">TSh 28,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Nusu Kuku (Half Chicken)</span>
+            <span class="menu-desc">Half the bird, zero sacrifice on flavour. Good luck sharing</span>
+          </div>
+          <span class="menu-price">TSh 16,000</span>
+        </div>
+        <div class="menu-item hot-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Mabawa ya Kuku (Wings x10) 🔥</span>
+            <span class="menu-desc">10 wings, 3 sauce options: Piri Piri, Honey Garlic, or Our Secret Sauce™ (don't ask)</span>
+          </div>
+          <span class="menu-price">TSh 12,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Kuku Quarter Legs</span>
+            <span class="menu-desc">2 leg quarters, crispy skin, tender inside. With your choice of side</span>
+          </div>
+          <span class="menu-price">TSh 10,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🥩 NYAMA (Grills)</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Mishkaki ya Nyama</span>
+            <span class="menu-desc">Beef skewers, charcoal-grilled, seasoned the Tanzanian way. 5 pieces</span>
+          </div>
+          <span class="menu-price">TSh 9,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Mishkaki ya Kuku</span>
+            <span class="menu-desc">Chicken skewers, same love as above. 5 pieces</span>
+          </div>
+          <span class="menu-price">TSh 8,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Mixed Grill Platter</span>
+            <span class="menu-desc">Half kuku + 4 mishkaki nyama + 4 mishkaki kuku + sides. For the indecisive (no judgment)</span>
+          </div>
+          <span class="menu-price">TSh 38,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🍚 WALI NA STAREHE (Rice Dishes)</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Pilau ya KWG</span>
+            <span class="menu-desc">Our house pilau — spiced, fragrant, slow-cooked. The version your nyanya wished she made</span>
+          </div>
+          <span class="menu-price">TSh 11,000</span>
+        </div>
+        <div class="menu-item hot-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Biryani Special 🌟</span>
+            <span class="menu-desc">Chicken biryani, layered with fragrant spices, raisins, egg. Available weekends only (and it sells out — pole)</span>
+          </div>
+          <span class="menu-price">TSh 14,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Ugali wa Mahindi</span>
+            <span class="menu-desc">Classic Tanzanian staple. Simple, perfect, non-negotiable</span>
+          </div>
+          <span class="menu-price">TSh 3,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🥗 VILEVILE (Sides & Extras)</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Chips</span><span class="menu-desc">Fries, the universal language of happiness</span></div><span class="menu-price">TSh 4,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Kachumbari</span><span class="menu-desc">Fresh tomato, onion, chili salad. Tanzanian salsa, basically</span></div><span class="menu-price">TSh 2,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Chapati (x3)</span><span class="menu-desc">Soft, layered, best friend of any grilled meat</span></div><span class="menu-price">TSh 3,500</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Extra Sauce</span><span class="menu-desc">Piri piri, garlic, or KWG house sauce</span></div><span class="menu-price">TSh 1,500</span></div>
+      </div>
+    </div>
+    <div class="menu-note">🍹 For drinks at Kukukuku, ask your server for our drinks list or check the bar. Cold Kilimanjaro, sodas, juices & more.</div>
+  </div>
+
+  <!-- SAMAKI SAMAKI MENU -->
+  <div class="tab-content" id="menu-samaki">
+    <div class="menu-brand-header samaki-bg">
+      <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+      <p>From the Indian Ocean to your plate. As fresh as it gets without being alive.</p>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🐟 SAMAKI (Fish)</h3>
+      <div class="menu-items">
+        <div class="menu-item hot-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Samaki wa Kukaanga (Whole Grilled Fish) 🌟</span>
+            <span class="menu-desc">Catch of the day, whole fish, grilled over charcoal with garlic, lemon and coastal spices. Ask your server what's fresh today</span>
+          </div>
+          <span class="menu-price">From TSh 22,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Samaki wa Kupaka</span>
+            <span class="menu-desc">Fish in rich coconut-tomato sauce, slow-cooked, served with wali wa nazi</span>
+          </div>
+          <span class="menu-price">TSh 18,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Fish Fillet & Chips</span>
+            <span class="menu-desc">Crispy battered fillet, golden fries, house tartar sauce</span>
+          </div>
+          <span class="menu-price">TSh 20,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🦐 KAMBA NA PWEZA (Prawns & Octopus)</h3>
+      <div class="menu-items">
+        <div class="menu-item hot-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Kamba wa Nazi (Coconut Prawns) 🔥</span>
+            <span class="menu-desc">Tiger prawns in creamy coconut milk sauce with ginger and chili. The dish people travel to Dar for. Not joking</span>
+          </div>
+          <span class="menu-price">TSh 32,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Kamba wa Kukaanga (Grilled Prawns)</span>
+            <span class="menu-desc">Whole prawns, garlic butter, lime. Let the ocean speak for itself</span>
+          </div>
+          <span class="menu-price">TSh 30,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Pweza wa Kupaka (Octopus in Coconut)</span>
+            <span class="menu-desc">Slow-braised octopus, coconut milk, local spices. Patience + skill = this dish</span>
+          </div>
+          <span class="menu-price">TSh 24,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Grilled Octopus (Pweza wa Kuchoma)</span>
+            <span class="menu-desc">Charcoal-grilled, tender, smoky. Simple and stunning</span>
+          </div>
+          <span class="menu-price">TSh 22,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🏆 PLATTERS (Sharing is Caring)</h3>
+      <div class="menu-items">
+        <div class="menu-item hot-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Seafood Platter Supreme 👑</span>
+            <span class="menu-desc">Whole fish + 6 prawns + octopus + crab claws + dipping sauces + sides. For 2–3 people who take food seriously</span>
+          </div>
+          <span class="menu-price">TSh 65,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Duo Platter</span>
+            <span class="menu-desc">Half fish + 4 prawns + sides. For romantic dinners or casual Tuesday decisions</span>
+          </div>
+          <span class="menu-price">TSh 42,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🥥 STAREHE (Sides)</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Wali wa Nazi (Coconut Rice)</span><span class="menu-desc">Fragrant coconut rice, non-negotiable with any seafood dish</span></div><span class="menu-price">TSh 4,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Kachumbari ya Pwani</span><span class="menu-desc">Coastal salad with mango, onion, tomato, lime</span></div><span class="menu-price">TSh 3,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Ndizi ya Kukaanga (Fried Plantain)</span><span class="menu-desc">Golden, caramelized, the best thing to eat while waiting for your seafood</span></div><span class="menu-price">TSh 3,500</span></div>
+      </div>
+    </div>
+    <div class="menu-note">⚠️ All seafood is sourced fresh daily from local fishermen. The menu changes based on what's freshest — your server will let you know what's special today.</div>
+  </div>
+
+  <!-- WAVUVI MENU -->
+  <div class="tab-content" id="menu-wavuvi">
+    <div class="menu-brand-header wavuvi-bg">
+      <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+      <p>Cold drinks, warm vibes, salty air. The only menu that tastes better barefoot.</p>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🍹 COCKTAILS — House Specials</h3>
+      <div class="menu-items">
+        <div class="menu-item hot-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Wavuvi Sunset 🌅</span>
+            <span class="menu-desc">Rum, passion fruit, coconut water, lime, chili salt rim. The drink that colours every Instagram at Kunduchi Beach</span>
+          </div>
+          <span class="menu-price">TSh 15,000</span>
+        </div>
+        <div class="menu-item hot-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Kempu Kali 🌶️</span>
+            <span class="menu-desc">Vodka, triple sec, tamarind, fresh chili, lime, spiced rim. "Kali" means fierce. We meant it</span>
+          </div>
+          <span class="menu-price">TSh 14,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Bahari Blue 🌊</span>
+            <span class="menu-desc">Gin, blue curaçao, fresh pineapple, tonic, lemon, mint. Looks like the Indian Ocean. Tastes like a holiday</span>
+          </div>
+          <span class="menu-price">TSh 15,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Fisherman's Rum Punch</span>
+            <span class="menu-desc">Dark rum, guava, tamarind, ginger beer, lime. Old-school punch, new-school attitude</span>
+          </div>
+          <span class="menu-price">TSh 13,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Kunduchi Mule</span>
+            <span class="menu-desc">Vodka, ginger beer, fresh lime, cucumber. A Moscow Mule that moved to the beach and never left</span>
+          </div>
+          <span class="menu-price">TSh 12,000</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Mocktail of the Beach</span>
+            <span class="menu-desc">Passion fruit, mango, ginger, soda, lime. Zero alcohol, maximum beach vibes</span>
+          </div>
+          <span class="menu-price">TSh 8,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🎁 DIY COCKTAIL BAGS — Take the Party Home!</h3>
+      <div class="diy-feature-banner">✨ WAVUVI'S MOST UNIQUE OFFERING — Order at the bar or via our Order page ✨</div>
+      <div class="menu-items">
+        <div class="menu-item hot-item diy-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Wavuvi Sunset Bag 🌅</span>
+            <span class="menu-desc">Includes: 200ml White Rum • Passion fruit syrup • 500ml Coconut water • 2 limes • Chili salt sachet • Printed recipe card</span>
+          </div>
+          <span class="menu-price">TSh 25,000</span>
+        </div>
+        <div class="menu-item hot-item diy-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Kempu Kali Bag 🌶️</span>
+            <span class="menu-desc">Includes: 200ml Vodka • Triple sec miniature • Tamarind paste • Fresh chilis • 2 limes • Spiced rim salt • Recipe card</span>
+          </div>
+          <span class="menu-price">TSh 26,000</span>
+        </div>
+        <div class="menu-item hot-item diy-item">
+          <div class="menu-item-info">
+            <span class="menu-name">Bahari Blue Bag 🌊</span>
+            <span class="menu-desc">Includes: 200ml Gin • Blue curaçao miniature • Pineapple juice • 200ml Tonic • Lemon • Fresh mint sprig • Recipe card</span>
+          </div>
+          <span class="menu-price">TSh 28,000</span>
+        </div>
+        <div class="menu-item hot-item diy-item">
+          <div class="menu-item-info">
+            <span class="menu-name">🏆 KWG Party Bundle — ALL 3 BAGS + Snacks</span>
+            <span class="menu-desc">All three DIY cocktail bags + beach snack pack (cassava crisps, roasted groundnuts, coconut candy). Makes 6–9 cocktails. Perfect for house parties</span>
+          </div>
+          <span class="menu-price">TSh 90,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🍺 DRINKS — Bar Selection</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Kilimanjaro Beer (500ml)</span><span class="menu-desc">The mountain in a bottle. Ice cold on the beach = perfection</span></div><span class="menu-price">TSh 5,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Serengeti Premium</span><span class="menu-desc">Tanzania's smoothest lager. Beach approved</span></div><span class="menu-price">TSh 5,500</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Fresh Dawa</span><span class="menu-desc">Vodka, honey, lime, crushed ice. Kenya's gift to East African nightlife</span></div><span class="menu-price">TSh 12,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Spirits & Mixers</span><span class="menu-desc">Ask the bartender — if they don't have it, they'll improvise something better</span></div><span class="menu-price">From TSh 10,000</span></div>
+      </div>
+    </div>
+    <div class="menu-section">
+      <h3 class="menu-cat">🥜 BEACH BITES (Snacks)</h3>
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Muhogo wa Kukaanga (Fried Cassava)</span><span class="menu-desc">Crispy cassava with chili-lime dipping sauce. Beach snacking, sorted</span></div><span class="menu-price">TSh 5,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Grilled Corn on the Cob</span><span class="menu-desc">Rubbed with butter and local spice blend. The smell alone will make you order two</span></div><span class="menu-price">TSh 3,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Kombe (Grilled Clams)</span><span class="menu-desc">Freshly grilled clams with garlic and lemon butter. Eat them fast before someone else does</span></div><span class="menu-price">TSh 8,000</span></div>
+        <div class="menu-item"><div class="menu-item-info"><span class="menu-name">Coconut Chips & Groundnuts</span><span class="menu-desc">House-roasted, lightly spiced. The snack you didn't know you needed</span></div><span class="menu-price">TSh 3,500</span></div>
+      </div>
+    </div>
+    <div class="menu-note">🌅 Menu prices include all applicable taxes. Service charge not included — if your server was amazing, you know what to do (yes, we mean a tip).</div>
+  </div>
+
+  <div class="kwg-joke">😂 Q: How many Kukukuku wings to make one person happy? A: Yes. 😂</div>
+</div>
+
+<!-- ========== LOCATIONS PAGE ========== -->
+<div class="page" id="page-locations">
+  <div class="page-hero">
+    <h1 class="page-title">🗺️ RAMANI YA HAZINA</h1>
+    <p class="page-sub">The Treasure Map of Dar es Salaam — follow the X to find us (no compass required, just hunger)</p>
+  </div>
+
+  <div class="map-container">
+    <svg class="pirate-map" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+      <!-- Map background - aged parchment -->
+      <defs>
+        <filter id="paper">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="roughen">
+          <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" seed="2" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="8"/>
+        </filter>
+        <radialGradient id="paperGrad" cx="50%" cy="50%" r="70%">
+          <stop offset="0%" stop-color="#f0ddb0"/>
+          <stop offset="60%" stop-color="#e8cb8a"/>
+          <stop offset="100%" stop-color="#c4a055"/>
+        </radialGradient>
+        <radialGradient id="burnEdge" cx="50%" cy="50%" r="50%">
+          <stop offset="70%" stop-color="transparent"/>
+          <stop offset="100%" stop-color="#4a2c0a" stop-opacity="0.6"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Parchment base -->
+      <rect width="900" height="700" fill="url(#paperGrad)" rx="12"/>
+      <rect width="900" height="700" fill="url(#burnEdge)" rx="12"/>
+
+      <!-- Torn/aged edges -->
+      <path d="M0,0 Q20,5 0,15 Q8,30 0,45 Q15,55 0,70 Q5,90 0,110 Q12,120 0,140 Q8,160 0,180 Q18,200 0,220 Q10,240 0,260 Q15,280 0,300 Q5,320 0,340 Q12,360 0,380 Q8,400 0,420 Q18,440 0,460 Q10,480 0,500 Q15,520 0,540 Q8,560 0,580 Q12,600 0,620 Q5,640 0,660 Q18,680 0,700" stroke="#8B5A2B" stroke-width="3" fill="#c4a055" opacity="0.4"/>
+      <path d="M900,0 Q880,8 900,20 Q888,40 900,55 Q882,75 900,95 Q890,115 900,135 Q878,155 900,175 Q888,195 900,215 Q882,235 900,255 Q890,275 900,295 Q878,315 900,335 Q888,355 900,375 Q882,395 900,415 Q890,435 900,455 Q878,475 900,495 Q888,515 900,535 Q882,555 900,575 Q890,595 900,615 Q878,635 900,655 Q888,675 900,700" stroke="#8B5A2B" stroke-width="3" fill="#c4a055" opacity="0.4"/>
+
+      <!-- OCEAN / WATER area (Indian Ocean - right/bottom) -->
+      <path d="M580,120 Q650,100 720,90 Q800,80 900,85 L900,700 L580,700 Q560,600 580,500 Q600,400 580,300 Q560,200 580,120Z" fill="#4a8fa8" opacity="0.35"/>
+
+      <!-- Ocean waves lines -->
+      <g opacity="0.3" stroke="#1a5f7a" stroke-width="1.5" fill="none">
+        <path d="M620,150 Q640,145 660,150 Q680,155 700,150"/>
+        <path d="M640,175 Q660,170 680,175 Q700,180 720,175"/>
+        <path d="M610,200 Q630,195 650,200 Q670,205 690,200"/>
+        <path d="M650,230 Q670,225 690,230 Q710,235 730,230"/>
+        <path d="M620,260 Q645,255 665,260 Q685,265 705,260"/>
+        <path d="M670,290 Q690,285 710,290 Q730,295 750,290"/>
+        <path d="M700,330 Q720,325 740,330 Q760,335 780,330"/>
+        <path d="M660,370 Q685,365 705,370 Q725,375 745,370"/>
+        <path d="M720,420 Q740,415 760,420 Q780,425 800,420"/>
+        <path d="M680,470 Q700,465 720,470 Q740,475 760,470"/>
+        <path d="M740,520 Q760,515 780,520 Q800,525 820,520"/>
+        <path d="M700,570 Q725,565 745,570 Q765,575 785,570"/>
+        <path d="M760,620 Q780,615 800,620 Q820,625 840,620"/>
+      </g>
+
+      <!-- OCEAN LABEL -->
+      <text x="760" y="280" fill="#1a5f7a" font-family="Georgia, serif" font-size="16" font-style="italic" opacity="0.6" transform="rotate(10,760,280)">Bahari ya Hindi</text>
+      <text x="755" y="298" fill="#1a5f7a" font-family="Georgia, serif" font-size="11" font-style="italic" opacity="0.5" transform="rotate(10,755,298)">(Indian Ocean)</text>
+
+      <!-- LAND of Dar es Salaam outline (peninsula shape) -->
+      <path d="M50,50 L550,50 Q580,50 580,80 L580,120 Q580,200 560,300 Q540,400 560,500 Q580,600 560,700 L50,700 Z" fill="#c8a96a" opacity="0.5" stroke="#8B5A2B" stroke-width="2"/>
+
+      <!-- Coastline detail -->
+      <path d="M560,120 Q575,160 565,200 Q555,240 570,280 Q585,320 570,360 Q555,400 565,440 Q575,480 560,520 Q545,560 560,600 Q570,640 558,680" stroke="#8B5A2B" stroke-width="2.5" fill="none" stroke-dasharray="5,3" opacity="0.7"/>
+
+      <!-- TITLE BANNER -->
+      <rect x="200" y="20" width="320" height="45" rx="8" fill="#4a2c0a" opacity="0.8"/>
+      <text x="360" y="39" text-anchor="middle" fill="#f0ddb0" font-family="Georgia, serif" font-size="11" font-weight="bold" letter-spacing="3">✦ DAR ES SALAAM ✦</text>
+      <text x="360" y="56" text-anchor="middle" fill="#c9952a" font-family="Georgia, serif" font-size="13" font-weight="bold">HAZINA MAP — KWG LOCATIONS</text>
+
+      <!-- COMPASS ROSE -->
+      <g transform="translate(820,580)">
+        <circle r="40" fill="#e8cb8a" stroke="#4a2c0a" stroke-width="2"/>
+        <circle r="35" fill="none" stroke="#8B5A2B" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- N/S/E/W arrows -->
+        <polygon points="0,-32 -5,-15 5,-15" fill="#4a2c0a"/>
+        <polygon points="0,32 -5,15 5,15" fill="#8B5A2B"/>
+        <polygon points="-32,0 -15,-5 -15,5" fill="#8B5A2B"/>
+        <polygon points="32,0 15,-5 15,5" fill="#8B5A2B"/>
+        <circle r="6" fill="#c9952a" stroke="#4a2c0a" stroke-width="1.5"/>
+        <text x="0" y="-18" text-anchor="middle" fill="#4a2c0a" font-family="Georgia" font-size="11" font-weight="bold">N</text>
+        <text x="0" y="26" text-anchor="middle" fill="#4a2c0a" font-family="Georgia" font-size="9">S</text>
+        <text x="21" y="4" text-anchor="middle" fill="#4a2c0a" font-family="Georgia" font-size="9">E</text>
+        <text x="-21" y="4" text-anchor="middle" fill="#4a2c0a" font-family="Georgia" font-size="9">W</text>
+      </g>
+
+      <!-- DECORATIVE ELEMENTS -->
+      <!-- Ship -->
+      <g transform="translate(720,200)">
+        <path d="M-20,10 L20,10 L15,0 L-15,0 Z" fill="#4a2c0a" opacity="0.6"/>
+        <path d="M0,-20 L0,0 M0,-20 L15,0 M0,-20 L-10,0" stroke="#4a2c0a" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M-5,-20 Q5,-25 12,-15" stroke="#c9952a" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M-20,10 Q-25,18 -20,22 Q0,28 20,22 Q25,18 20,10" fill="#8B5A2B" opacity="0.6"/>
+      </g>
+
+      <!-- Sea monster (decorative) -->
+      <path d="M650,450 Q670,440 680,455 Q695,445 700,460 Q715,450 718,465 Q700,480 680,475 Q665,480 650,470 Z" fill="#2a6b7a" opacity="0.3"/>
+      <circle cx="685" cy="448" r="2" fill="#4a2c0a" opacity="0.3"/>
+      <text x="660" y="500" fill="#1a5f7a" font-size="10" opacity="0.3" font-family="Georgia" font-style="italic">here be fish</text>
+
+      <!-- Decorative palm trees -->
+      <g transform="translate(100,500)" opacity="0.5">
+        <line x1="0" y1="0" x2="-5" y2="-50" stroke="#4a2c0a" stroke-width="3"/>
+        <ellipse cx="-5" cy="-50" rx="18" ry="10" fill="#2d5a1b" transform="rotate(-20,-5,-50)"/>
+        <ellipse cx="-5" cy="-50" rx="15" ry="8" fill="#2d5a1b" transform="rotate(30,-5,-50)"/>
+        <ellipse cx="-5" cy="-50" rx="12" ry="7" fill="#2d5a1b" transform="rotate(-60,-5,-50)"/>
+      </g>
+      <g transform="translate(480,600)" opacity="0.4">
+        <line x1="0" y1="0" x2="3" y2="-45" stroke="#4a2c0a" stroke-width="2.5"/>
+        <ellipse cx="3" cy="-45" rx="16" ry="9" fill="#2d5a1b" transform="rotate(15,3,-45)"/>
+        <ellipse cx="3" cy="-45" rx="14" ry="8" fill="#2d5a1b" transform="rotate(-35,3,-45)"/>
+      </g>
+
+      <!-- Road/paths on map -->
+      <path d="M100,350 Q200,340 300,350 Q400,360 500,345" stroke="#8B5A2B" stroke-width="2" fill="none" stroke-dasharray="8,4" opacity="0.4"/>
+      <path d="M250,100 Q260,200 255,300 Q250,400 260,500 Q265,600 255,680" stroke="#8B5A2B" stroke-width="1.5" fill="none" stroke-dasharray="6,3" opacity="0.3"/>
+
+      <!-- ===== LOCATION 1: KUKUKUKU — Msasani ===== -->
+      <g transform="translate(320,200)" id="loc-kuku" class="map-location" onclick="window.showLocationInfo('kuku')" style="cursor:pointer">
+        <!-- Treasure chest -->
+        <rect x="-18" y="8" width="36" height="22" rx="3" fill="#8B4513" stroke="#4a2c0a" stroke-width="1.5"/>
+        <rect x="-18" y="8" width="36" height="10" rx="3" fill="#a0522d" stroke="#4a2c0a" stroke-width="1.5"/>
+        <rect x="-4" y="15" width="8" height="8" rx="2" fill="#c9952a" stroke="#4a2c0a" stroke-width="1"/>
+        <line x1="-18" y1="18" x2="18" y2="18" stroke="#4a2c0a" stroke-width="1"/>
+        <!-- X mark -->
+        <line x1="-20" y1="-20" x2="20" y2="20" stroke="#c62a2a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="20" y1="-20" x2="-20" y2="20" stroke="#c62a2a" stroke-width="4" stroke-linecap="round"/>
+        <!-- Chicken emoji label -->
+        <circle cx="0" cy="-38" r="18" fill="#e07558" stroke="#4a2c0a" stroke-width="2"/>
+        <text x="0" y="-31" text-anchor="middle" font-size="18">🐔</text>
+        <!-- Name label -->
+        <rect x="-48" y="33" width="96" height="28" rx="5" fill="#4a2c0a" opacity="0.85"/>
+        <text x="0" y="46" text-anchor="middle" fill="#f0ddb0" font-family="Georgia" font-size="9" font-weight="bold">KUKUKUKU</text>
+        <text x="0" y="57" text-anchor="middle" fill="#c9952a" font-family="Georgia" font-size="7">Msasani Peninsula</text>
+        <!-- Dotted circle -->
+        <circle r="52" fill="none" stroke="#c62a2a" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+      </g>
+
+      <!-- ===== LOCATION 2: SAMAKI SAMAKI — Waterfront ===== -->
+      <g transform="translate(510,320)" id="loc-samaki" class="map-location" onclick="window.showLocationInfo('samaki')" style="cursor:pointer">
+        <rect x="-18" y="8" width="36" height="22" rx="3" fill="#1a5f7a" stroke="#0a2c3a" stroke-width="1.5"/>
+        <rect x="-18" y="8" width="36" height="10" rx="3" fill="#2a7f9a" stroke="#0a2c3a" stroke-width="1.5"/>
+        <rect x="-4" y="15" width="8" height="8" rx="2" fill="#c9952a" stroke="#0a2c3a" stroke-width="1"/>
+        <line x1="-18" y1="18" x2="18" y2="18" stroke="#0a2c3a" stroke-width="1"/>
+        <line x1="-20" y1="-20" x2="20" y2="20" stroke="#1a5f7a" stroke-width="4" stroke-linecap="round"/>
+        <line x1="20" y1="-20" x2="-20" y2="20" stroke="#1a5f7a" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="0" cy="-38" r="18" fill="#2a7f9a" stroke="#0a2c3a" stroke-width="2"/>
+        <text x="0" y="-31" text-anchor="middle" font-size="18">🐟</text>
+        <rect x="-52" y="33" width="104" height="28" rx="5" fill="#0a2c3a" opacity="0.85"/>
+        <text x="0" y="46" text-anchor="middle" fill="#b8e4f0" font-family="Georgia" font-size="9" font-weight="bold">SAMAKI SAMAKI</text>
+        <text x="0" y="57" text-anchor="middle" fill="#c9952a" font-family="Georgia" font-size="7">Waterfront, Dar es Salaam</text>
+        <circle r="52" fill="none" stroke="#1a5f7a" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+      </g>
+
+      <!-- ===== LOCATION 3: WAVUVI KEMPU — Kunduchi ===== -->
+      <g transform="translate(200,520)" id="loc-wavuvi" class="map-location" onclick="window.showLocationInfo('wavuvi')" style="cursor:pointer">
+        <rect x="-18" y="8" width="36" height="22" rx="3" fill="#2d5a1b" stroke="#1a3a0a" stroke-width="1.5"/>
+        <rect x="-18" y="8" width="36" height="10" rx="3" fill="#4a8a2a" stroke="#1a3a0a" stroke-width="1.5"/>
+        <rect x="-4" y="15" width="8" height="8" rx="2" fill="#c9952a" stroke="#1a3a0a" stroke-width="1"/>
+        <line x1="-18" y1="18" x2="18" y2="18" stroke="#1a3a0a" stroke-width="1"/>
+        <line x1="-20" y1="-20" x2="20" y2="20" stroke="#2d5a1b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="20" y1="-20" x2="-20" y2="20" stroke="#2d5a1b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="0" cy="-38" r="18" fill="#4a8a2a" stroke="#1a3a0a" stroke-width="2"/>
+        <text x="0" y="-31" text-anchor="middle" font-size="18">⚓</text>
+        <rect x="-52" y="33" width="104" height="28" rx="5" fill="#1a3a0a" opacity="0.85"/>
+        <text x="0" y="46" text-anchor="middle" fill="#c8f0b8" font-family="Georgia" font-size="9" font-weight="bold">WAVUVI KEMPU</text>
+        <text x="0" y="57" text-anchor="middle" fill="#c9952a" font-family="Georgia" font-size="7">Kunduchi Beach</text>
+        <circle r="52" fill="none" stroke="#2d5a1b" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+      </g>
+
+      <!-- MAP LEGEND box -->
+      <rect x="30" y="580" width="180" height="95" rx="8" fill="#4a2c0a" opacity="0.8"/>
+      <text x="120" y="598" text-anchor="middle" fill="#f0ddb0" font-family="Georgia" font-size="10" font-weight="bold">— LEGEND —</text>
+      <text x="50" y="614" fill="#f0ddb0" font-family="Georgia" font-size="9">🐔 Kukukuku — Msasani Peninsula</text>
+      <text x="50" y="630" fill="#f0ddb0" font-family="Georgia" font-size="9">🐟 Samaki Samaki — Waterfront</text>
+      <text x="50" y="646" fill="#f0ddb0" font-family="Georgia" font-size="9">⚓ Wavuvi Kempu — Kunduchi Beach</text>
+      <text x="120" y="665" text-anchor="middle" fill="#c9952a" font-family="Georgia" font-size="8" font-style="italic">Click a location for details</text>
+
+      <!-- Decorative text: city label -->
+      <text x="280" y="90" text-anchor="middle" fill="#4a2c0a" font-family="Georgia, serif" font-size="18" font-weight="bold" opacity="0.5" letter-spacing="2">DAR ES SALAAM</text>
+
+      <!-- Scale bar -->
+      <g transform="translate(60,550)">
+        <line x1="0" y1="0" x2="80" y2="0" stroke="#4a2c0a" stroke-width="2"/>
+        <line x1="0" y1="-5" x2="0" y2="5" stroke="#4a2c0a" stroke-width="2"/>
+        <line x1="80" y1="-5" x2="80" y2="5" stroke="#4a2c0a" stroke-width="2"/>
+        <text x="40" y="-8" text-anchor="middle" fill="#4a2c0a" font-family="Georgia" font-size="8">~ 10 km</text>
+      </g>
+
+      <!-- Aged stain spots -->
+      <circle cx="150" cy="120" r="30" fill="#8B5A2B" opacity="0.06"/>
+      <circle cx="420" cy="450" r="45" fill="#8B5A2B" opacity="0.05"/>
+      <circle cx="700" cy="350" r="35" fill="#8B5A2B" opacity="0.04"/>
+    </svg>
+
+    <!-- Location info popup panels -->
+    <div class="location-cards">
+      <div class="location-card" id="locinfo-kuku">
+        <div class="loc-card-header kuku-lc">
+          <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+          <div>
+            <h3>Kukukuku</h3>
+            <span>📍 Msasani Peninsula, Dar es Salaam</span>
+          </div>
+        </div>
+        <div class="loc-card-body">
+          <div class="loc-detail"><span>📞</span><div><strong>Reservations</strong><p>+255 765 000 001</p></div></div>
+          <div class="loc-detail"><span>⏰</span><div><strong>Hours</strong><p>Mon–Sun: 12:00 PM – Late</p></div></div>
+          <div class="loc-detail"><span>🅿️</span><div><strong>Parking</strong><p>Free parking on-site (don't take the spot by the gate — that's Karlos's)</p></div></div>
+          <div class="loc-detail"><span>🗺️</span><div><strong>Getting here</strong><p>Opposite Msasani Slipway, look for the smoke from the grill and follow your nose</p></div></div>
+        </div>
+      </div>
+
+      <div class="location-card" id="locinfo-samaki">
+        <div class="loc-card-header samaki-lc">
+          <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+          <div>
+            <h3>Samaki Samaki</h3>
+            <span>📍 Waterfront, Dar es Salaam</span>
+          </div>
+        </div>
+        <div class="loc-card-body">
+          <div class="loc-detail"><span>📞</span><div><strong>Reservations</strong><p>+255 765 000 002</p></div></div>
+          <div class="loc-detail"><span>⏰</span><div><strong>Hours</strong><p>Mon–Sun: 11:00 AM – 10:00 PM</p></div></div>
+          <div class="loc-detail"><span>🌊</span><div><strong>Parking & Access</strong><p>Waterfront parking available. Come by boat if you're feeling fancy — we have a dock</p></div></div>
+          <div class="loc-detail"><span>🗺️</span><div><strong>Getting here</strong><p>Along the Dar es Salaam waterfront. If you can see the ocean and smell the fish, you're close</p></div></div>
+        </div>
+      </div>
+
+      <div class="location-card" id="locinfo-wavuvi">
+        <div class="loc-card-header wavuvi-lc">
+          <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+          <div>
+            <h3>Wavuvi Kempu</h3>
+            <span>📍 Kunduchi Beach, Dar es Salaam</span>
+          </div>
+        </div>
+        <div class="loc-card-body">
+          <div class="loc-detail"><span>📞</span><div><strong>Reservations</strong><p>+255 765 000 003</p></div></div>
+          <div class="loc-detail"><span>⏰</span><div><strong>Hours</strong><p>Weekdays: 3:00 PM – Late | Weekends: 12:00 PM – Very Late</p></div></div>
+          <div class="loc-detail"><span>🏖️</span><div><strong>Parking</strong><p>Beach parking available. Leave your shoes in the car — seriously, bare feet only</p></div></div>
+          <div class="loc-detail"><span>🗺️</span><div><strong>Getting here</strong><p>Kunduchi Beach Road, 25km north of Dar city centre. The drive is worth it. We promise</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="kwg-joke">🗺️ Fun fact: All three KWG locations are strategically placed so that you can, in theory, eat at all three in one day. We call this a "KWG Pilgrimage." It's not officially a thing, but we respect anyone who tries. 🗺️</div>
+</div>
+
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <h1 class="page-title">📞 WASILIANA NASI</h1>
+    <p class="page-sub">Talk to us — we're actually nice people (Karlos responds to WhatsApp faster than email, just saying)</p>
+  </div>
+
+  <div class="contact-grid">
+    <!-- KWG HQ -->
+    <div class="contact-card hq-card">
+      <div class="contact-card-header">
+        <img src="https://static.wixstatic.com/media/8acafd_b056b2e92c514796a27ae9fe347e6f14~mv2.png" alt="KWG">
+        <h3>Kalito's Way Group HQ</h3>
+        <p>The mother ship. Where it all began.</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-row"><span>📧</span><div><strong>General Enquiries</strong><a href="mailto:hello@kalitoswaygroup.com">hello@kalitoswaygroup.com</a></div></div>
+        <div class="contact-row"><span>📱</span><div><strong>WhatsApp / Phone</strong><p>+255 765 000 000</p></div></div>
+        <div class="contact-row"><span>📸</span><div><strong>Instagram</strong><a href="#">@kalitoswaygroup</a></div></div>
+        <div class="contact-row"><span>🌍</span><div><strong>Location</strong><p>Dar es Salaam, Tanzania</p></div></div>
+        <div class="contact-row"><span>🤝</span><div><strong>Partnerships & Press</strong><a href="mailto:partners@kalitoswaygroup.com">partners@kalitoswaygroup.com</a></div></div>
+      </div>
+    </div>
+
+    <!-- KUKUKUKU contact -->
+    <div class="contact-card kuku-contact">
+      <div class="contact-card-header">
+        <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+        <h3>Kukukuku</h3>
+        <p>Msasani Peninsula</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-row"><span>📞</span><div><strong>Reservations</strong><p>+255 765 000 001</p></div></div>
+        <div class="contact-row"><span>📱</span><div><strong>WhatsApp Bookings</strong><p>+255 765 000 011</p></div></div>
+        <div class="contact-row"><span>📧</span><div><strong>Email</strong><a href="mailto:kukukuku@kalitoswaygroup.com">kukukuku@kalitoswaygroup.com</a></div></div>
+        <div class="contact-row"><span>📸</span><div><strong>Instagram</strong><a href="#">@kukukuku.tz</a></div></div>
+        <div class="contact-row"><span>⏰</span><div><strong>Operating Hours</strong><p>Daily: 12:00 PM until late</p></div></div>
+      </div>
+    </div>
+
+    <!-- SAMAKI contact -->
+    <div class="contact-card samaki-contact">
+      <div class="contact-card-header">
+        <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+        <h3>Samaki Samaki</h3>
+        <p>Waterfront, Dar es Salaam</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-row"><span>📞</span><div><strong>Reservations</strong><p>+255 765 000 002</p></div></div>
+        <div class="contact-row"><span>📱</span><div><strong>WhatsApp Bookings</strong><p>+255 765 000 022</p></div></div>
+        <div class="contact-row"><span>📧</span><div><strong>Email</strong><a href="mailto:samaki@kalitoswaygroup.com">samaki@kalitoswaygroup.com</a></div></div>
+        <div class="contact-row"><span>📸</span><div><strong>Instagram</strong><a href="#">@samakisamaki.tz</a></div></div>
+        <div class="contact-row"><span>⏰</span><div><strong>Operating Hours</strong><p>Daily: 11:00 AM – 10:00 PM</p></div></div>
+      </div>
+    </div>
+
+    <!-- WAVUVI contact -->
+    <div class="contact-card wavuvi-contact">
+      <div class="contact-card-header">
+        <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+        <h3>Wavuvi Kempu</h3>
+        <p>Kunduchi Beach</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-row"><span>📞</span><div><strong>Reservations</strong><p>+255 765 000 003</p></div></div>
+        <div class="contact-row"><span>📱</span><div><strong>WhatsApp Bookings</strong><p>+255 765 000 033</p></div></div>
+        <div class="contact-row"><span>📧</span><div><strong>Email</strong><a href="mailto:wavuvi@kalitoswaygroup.com">wavuvi@kalitoswaygroup.com</a></div></div>
+        <div class="contact-row"><span>📸</span><div><strong>Instagram</strong><a href="#">@wavuvikempu</a></div></div>
+        <div class="contact-row"><span>⏰</span><div><strong>Operating Hours</strong><p>Weekdays: 3PM–Late | Weekends: 12PM–Very Late</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW FORM -->
+  <div class="review-section">
+    <h2>⭐ ACHA MAONI YAKO (Leave a Review)</h2>
+    <p class="review-sub">Tell us how we did — good or bad, we can handle it. (Good reviews appreciated. Bad ones turned into training moments. Terrible reviews turned into motivation.)</p>
+    <div class="review-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Jina lako...">
+        </div>
+        <div class="form-group">
+          <label>Which Brand?</label>
+          <select>
+            <option>Kukukuku</option>
+            <option>Samaki Samaki</option>
+            <option>Wavuvi Kempu</option>
+            <option>KWG Group Overall</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Your Rating</label>
+        <div class="star-rating" id="star-rating">
+          <span class="star" onclick="rateStar(1)">★</span>
+          <span class="star" onclick="rateStar(2)">★</span>
+          <span class="star" onclick="rateStar(3)">★</span>
+          <span class="star" onclick="rateStar(4)">★</span>
+          <span class="star" onclick="rateStar(5)">★</span>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Your Review</label>
+        <textarea rows="5" placeholder="Tell us everything — what did you eat? Who served you? Did you cry from happiness? We want to know..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Email (optional — for us to reply)</label>
+        <input type="email" placeholder="barua.pepe@kwako.com">
+      </div>
+      <button class="book-btn" onclick="submitReview()">⭐ Submit Review — Asante!</button>
+    </div>
+  </div>
+
+  <div class="kwg-joke">💬 "The customer is always right" — we believe this. Unless you say our kuku isn't good. In that case, we respectfully disagree and invite you to try it again. 💬</div>
+</div>
+
+<!-- ========== ORDER NOW PAGE ========== -->
+<div class="page" id="page-order">
+  <div class="page-hero order-hero">
+    <div class="diy-hero-banner">
+      <div class="diy-hero-text">
+        <h2>🎁 INTRODUCING: DIY COCKTAIL BAGS</h2>
+        <p>Make our signature cocktails at home — everything included, except the beach. (We're working on it.)</p>
+        <button onclick="switchTab('order','wavuvi');document.getElementById('order-bags-section').scrollIntoView()" class="diy-cta">Order Your Cocktail Bag →</button>
+      </div>
+      <div class="diy-bag-icons">🍹🌴🍋🌶️🥥🍊</div>
+    </div>
+    <h1 class="page-title">🛵 AGIZA SASA HIVI</h1>
+    <p class="page-sub">Order takeaway from your favourite brand — food, drinks, or the legendary DIY cocktail bags</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('order','kuku')">🐔 Kukukuku</button>
+    <button class="tab-btn" onclick="switchTab('order','samaki')">🐟 Samaki Samaki</button>
+    <button class="tab-btn" onclick="switchTab('order','wavuvi')">⚓ Wavuvi Kempu</button>
+  </div>
+
+  <!-- ORDER KUKUKUKU -->
+  <div class="tab-content active" id="order-kuku">
+    <div class="order-brand-info kuku-order">
+      <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+      <div>
+        <h3>Kukukuku Takeaway</h3>
+        <p>📍 Msasani Peninsula • 🛵 Delivery: 30–45 min • Min order: TSh 15,000</p>
+      </div>
+    </div>
+    <div class="order-section">
+      <h3 class="order-cat">🔥 BESTSELLERS</h3>
+      <div class="order-items">
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Kuku Mzima (Whole Chicken)</span>
+            <span class="order-desc">Marinated, charcoal-grilled. Feeds 2–3 people</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 28,000</span>
+            <button class="add-btn" onclick="addToOrder('Kuku Mzima', 28000)">+</button>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Wings x10</span>
+            <span class="order-desc">Choose your sauce: Piri Piri / Honey Garlic / House Secret™</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 12,000</span>
+            <button class="add-btn" onclick="addToOrder('Wings x10', 12000)">+</button>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Mishkaki Box (10 pieces)</span>
+            <span class="order-desc">5 nyama + 5 kuku skewers with kachumbari + chapati</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 17,000</span>
+            <button class="add-btn" onclick="addToOrder('Mishkaki Box', 17000)">+</button>
+          </div>
+        </div>
+        <div class="order-item new-item">
+          <div class="order-item-details">
+            <span class="new-badge">✨ NEW</span>
+            <span class="order-name">Kuku Biryani Party Pack</span>
+            <span class="order-desc">Large biryani for 4–5 people, raita + kachumbari. Weekend only</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 55,000</span>
+            <button class="add-btn" onclick="addToOrder('Biryani Party Pack', 55000)">+</button>
+          </div>
+        </div>
+        <div class="order-item new-item">
+          <div class="order-item-details">
+            <span class="new-badge">✨ NEW</span>
+            <span class="order-name">Family Feast Box</span>
+            <span class="order-desc">Whole kuku + wings x10 + mishkaki x6 + chips + kachumbari. Feeds 4–5</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 68,000</span>
+            <button class="add-btn" onclick="addToOrder('Family Feast Box', 68000)">+</button>
+          </div>
+        </div>
+        <div class="order-item new-item">
+          <div class="order-item-details">
+            <span class="new-badge">✨ NEW</span>
+            <span class="order-name">Midnight Snack Pack</span>
+            <span class="order-desc">Half kuku + chips + sauce + 2 sodas. Because late nights happen</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 26,000</span>
+            <button class="add-btn" onclick="addToOrder('Midnight Snack Pack', 26000)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="order-cart-preview" id="order-cart">
+      <h4>🛒 Your Order</h4>
+      <div id="cart-items-display">Nothing yet — add some food!</div>
+      <div class="cart-total">Total: <span id="cart-total-kuku">TSh 0</span></div>
+      <button class="checkout-btn" onclick="viewCart()">📱 Checkout via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- ORDER SAMAKI -->
+  <div class="tab-content" id="order-samaki">
+    <div class="order-brand-info samaki-order">
+      <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+      <div>
+        <h3>Samaki Samaki Takeaway</h3>
+        <p>📍 Waterfront • 🛵 Delivery: 35–50 min • Min order: TSh 20,000</p>
+      </div>
+    </div>
+    <div class="order-section">
+      <h3 class="order-cat">🌊 SEAFOOD FAVOURITES</h3>
+      <div class="order-items">
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Whole Grilled Fish</span>
+            <span class="order-desc">Catch of the day + coconut rice + kachumbari</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">From TSh 22,000</span>
+            <button class="add-btn" onclick="addToOrder('Grilled Fish', 22000)">+</button>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Kamba wa Nazi (Coconut Prawns)</span>
+            <span class="order-desc">Tiger prawns in coconut sauce + wali wa nazi</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 32,000</span>
+            <button class="add-btn" onclick="addToOrder('Kamba wa Nazi', 32000)">+</button>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Seafood Platter (for 2)</span>
+            <span class="order-desc">Fish + prawns + octopus + sides. The full experience at home</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 65,000</span>
+            <button class="add-btn" onclick="addToOrder('Seafood Platter', 65000)">+</button>
+          </div>
+        </div>
+        <div class="order-item new-item">
+          <div class="order-item-details">
+            <span class="new-badge">✨ NEW</span>
+            <span class="order-name">Coastal Comfort Box</span>
+            <span class="order-desc">Fish fillet + kamba x4 + wali wa nazi + ndizi + coconut sauce</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 48,000</span>
+            <button class="add-btn" onclick="addToOrder('Coastal Comfort Box', 48000)">+</button>
+          </div>
+        </div>
+        <div class="order-item new-item">
+          <div class="order-item-details">
+            <span class="new-badge">✨ NEW</span>
+            <span class="order-name">Pweza Wrap (Octopus Wrap)</span>
+            <span class="order-desc">Grilled octopus in a chapati wrap + garlic sauce + salad. NEW menu item!</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 16,000</span>
+            <button class="add-btn" onclick="addToOrder('Pweza Wrap', 16000)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER WAVUVI -->
+  <div class="tab-content" id="order-wavuvi">
+    <div class="order-brand-info wavuvi-order">
+      <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+      <div>
+        <h3>Wavuvi Kempu Order</h3>
+        <p>📍 Kunduchi Beach • 🛵 Delivery: 45–60 min • Min order: TSh 25,000</p>
+      </div>
+    </div>
+
+    <!-- DIY COCKTAIL BAGS SECTION -->
+    <div id="order-bags-section" class="diy-bags-section">
+      <div class="diy-section-header">
+        <h3>🎁 DIY COCKTAIL BAGS — Our Signature Product</h3>
+        <p>Everything you need to make our iconic cocktails from scratch at home. Comes in a branded bag with a printed recipe card. Give as a gift. Keep for yourself. Both are valid life choices.</p>
+      </div>
+      <div class="order-items diy-order-items">
+        <div class="order-item diy-order-item">
+          <div class="diy-bag-visual">🌅</div>
+          <div class="order-item-details">
+            <span class="order-name">Wavuvi Sunset Bag</span>
+            <span class="order-desc">White Rum 200ml • Passion fruit syrup • Coconut water 500ml • 2 limes • Chili salt • Recipe card</span>
+            <span class="diy-makes">Makes: 3–4 cocktails</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 25,000</span>
+            <button class="add-btn diy-btn" onclick="addToOrder('Wavuvi Sunset Bag', 25000)">+</button>
+          </div>
+        </div>
+        <div class="order-item diy-order-item">
+          <div class="diy-bag-visual">🌶️</div>
+          <div class="order-item-details">
+            <span class="order-name">Kempu Kali Bag</span>
+            <span class="order-desc">Vodka 200ml • Triple sec mini • Tamarind paste • Fresh chilis • 2 limes • Spiced rim salt • Recipe card</span>
+            <span class="diy-makes">Makes: 3–4 cocktails</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 26,000</span>
+            <button class="add-btn diy-btn" onclick="addToOrder('Kempu Kali Bag', 26000)">+</button>
+          </div>
+        </div>
+        <div class="order-item diy-order-item">
+          <div class="diy-bag-visual">🌊</div>
+          <div class="order-item-details">
+            <span class="order-name">Bahari Blue Bag</span>
+            <span class="order-desc">Gin 200ml • Blue curaçao mini • Pineapple juice • Tonic 200ml • Lemon • Fresh mint • Recipe card</span>
+            <span class="diy-makes">Makes: 3–4 cocktails</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 28,000</span>
+            <button class="add-btn diy-btn" onclick="addToOrder('Bahari Blue Bag', 28000)">+</button>
+          </div>
+        </div>
+        <div class="order-item diy-order-item bundle-item">
+          <div class="diy-bag-visual">🏆</div>
+          <div class="order-item-details">
+            <span class="new-badge bundle-badge">🔥 BEST VALUE</span>
+            <span class="order-name">KWG Party Bundle — ALL 3 BAGS + Snacks</span>
+            <span class="order-desc">All 3 cocktail bags + beach snack pack (cassava crisps, groundnuts, coconut candy). Makes 9–12 cocktails total. Perfect for house parties.</span>
+            <span class="diy-makes">Saves: TSh 7,000 vs buying separately</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 90,000</span>
+            <button class="add-btn diy-btn" onclick="addToOrder('KWG Party Bundle', 90000)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-section">
+      <h3 class="order-cat">🍺 DRINKS TO ORDER</h3>
+      <div class="order-items">
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Wavuvi Sunset Cocktail (pre-made)</span>
+            <span class="order-desc">Ready to drink, delivered cold</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 15,000</span>
+            <button class="add-btn" onclick="addToOrder('Wavuvi Sunset RTD', 15000)">+</button>
+          </div>
+        </div>
+        <div class="order-item new-item">
+          <div class="order-item-details">
+            <span class="new-badge">✨ NEW</span>
+            <span class="order-name">Kempu Kali RTD (Ready-to-Drink)</span>
+            <span class="order-desc">Our famous spicy cocktail, bottled. Shake before drinking.</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 14,000</span>
+            <button class="add-btn" onclick="addToOrder('Kempu Kali RTD', 14000)">+</button>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-item-details">
+            <span class="order-name">Beer 6-Pack (Kilimanjaro)</span>
+            <span class="order-desc">Six cold ones, delivered. You're welcome.</span>
+          </div>
+          <div class="order-item-action">
+            <span class="order-price">TSh 28,000</span>
+            <button class="add-btn" onclick="addToOrder('Beer 6-Pack', 28000)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kwg-joke">🛵 Our delivery riders have strict instructions: don't eat the kuku. So far, 3 have failed. They are no longer with us. (They are fine. Just very full.) 🛵</div>
+</div>
+
+<!-- ========== CAREERS PAGE ========== -->
+<div class="page" id="page-careers">
+  <div class="page-hero">
+    <h1 class="page-title">💼 FANYA KAZI NASI</h1>
+    <p class="page-sub">Join the family — where every day smells like grilled chicken and sounds like good music</p>
+  </div>
+
+  <div class="careers-intro">
+    <p>At Kalito's Way Group, we don't hire staff — we recruit legends. Whether you're a chef who can coax magic from a charcoal grill, a bartender who thinks in cocktails, or a social media wizard who understands why food photos need to look good enough to eat... we want you.</p>
+    <p style="margin-top:12px;font-style:italic;color:var(--coral)">"A good team eats together. At KWG, we eat very well." — Karlos</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('careers','kuku')">🐔 Kukukuku</button>
+    <button class="tab-btn" onclick="switchTab('careers','samaki')">🐟 Samaki Samaki</button>
+    <button class="tab-btn" onclick="switchTab('careers','wavuvi')">⚓ Wavuvi Kempu</button>
+  </div>
+
+  <!-- CAREERS KUKU -->
+  <div class="tab-content active" id="careers-kuku">
+    <div class="careers-brand-header">
+      <img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku">
+      <div><h3>Kukukuku — Msasani Peninsula</h3><p>Openings at our flagship grill</p></div>
+    </div>
+    <div class="job-grid">
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">👨‍🍳</span><div><h4>Head Grill Chef</h4><span class="job-type full-time">Full Time</span></div></div>
+        <p class="job-desc">We need someone who treats charcoal like a best friend. You'll oversee all grill operations at Kukukuku, manage the kitchen team, and ensure every kuku that leaves that kitchen is a masterpiece. Experience with Tanzanian coastal cuisine is a big plus.</p>
+        <div class="job-skills"><span>Grilling</span><span>Team Management</span><span>Tanzanian Cuisine</span></div>
+        <button class="apply-btn" onclick="applyJob('Head Grill Chef at Kukukuku')">Apply Now 🐔</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🏢</span><div><h4>Restaurant Manager</h4><span class="job-type full-time">Full Time</span></div></div>
+        <p class="job-desc">The person who keeps everything running even when the generator turns off, three tables are overbooked, and the DJ is late. You thrive in organised chaos, love hospitality, and treat customers like royalty. TZ hospitality experience required.</p>
+        <div class="job-skills"><span>Operations</span><span>Staff Management</span><span>Customer Service</span></div>
+        <button class="apply-btn" onclick="applyJob('Restaurant Manager at Kukukuku')">Apply Now 🐔</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🍽️</span><div><h4>Waiter / Waitress</h4><span class="job-type part-time">Part Time / Full Time</span></div></div>
+        <p class="job-desc">You'll carry plates with a smile, recommend the kuku mzima with genuine enthusiasm, and remember that table 7 wanted extra piri piri. Good personality + good memory = perfect candidate. Training provided.</p>
+        <div class="job-skills"><span>Service</span><span>Communication</span><span>Energy</span></div>
+        <button class="apply-btn" onclick="applyJob('Waiter/Waitress at Kukukuku')">Apply Now 🐔</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">📱</span><div><h4>Social Media Coordinator</h4><span class="job-type part-time">Part Time</span></div></div>
+        <p class="job-desc">If you've ever photographed your food before eating it, you might be qualified. We need someone to run our Instagram and TikTok — content creation, community management, stories, Reels. Must understand Dar's food culture deeply.</p>
+        <div class="job-skills"><span>Instagram</span><span>TikTok</span><span>Photography</span><span>Swahili</span></div>
+        <button class="apply-btn" onclick="applyJob('Social Media Coordinator at Kukukuku')">Apply Now 🐔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAREERS SAMAKI -->
+  <div class="tab-content" id="careers-samaki">
+    <div class="careers-brand-header">
+      <img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki">
+      <div><h3>Samaki Samaki — Waterfront</h3><p>Openings at our seafood restaurant</p></div>
+    </div>
+    <div class="job-grid">
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🦐</span><div><h4>Seafood Chef</h4><span class="job-type full-time">Full Time</span></div></div>
+        <p class="job-desc">You know the difference between a good prawn and a great prawn. You can fillet a fish blindfolded. You understand coconut milk. You're hired (basically). Coastal cuisine expertise is essential. At least 3 years in a seafood kitchen.</p>
+        <div class="job-skills"><span>Seafood</span><span>Coastal Cuisine</span><span>Grilling</span><span>Sauces</span></div>
+        <button class="apply-btn" onclick="applyJob('Seafood Chef at Samaki Samaki')">Apply Now 🐟</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">📦</span><div><h4>Procurement & Sourcing</h4><span class="job-type full-time">Full Time</span></div></div>
+        <p class="job-desc">Your job is to make sure the freshest fish from the Indian Ocean arrives in our kitchen every morning. You'll work directly with local fishermen, manage supplier relationships, and maintain our freshness standards. Knowledge of local fishing communities is a plus.</p>
+        <div class="job-skills"><span>Procurement</span><span>Supply Chain</span><span>Negotiation</span></div>
+        <button class="apply-btn" onclick="applyJob('Procurement at Samaki Samaki')">Apply Now 🐟</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🧾</span><div><h4>Cashier / Host</h4><span class="job-type full-time">Full Time</span></div></div>
+        <p class="job-desc">First and last impression. You'll greet every guest warmly, manage the front of house, handle payments, and make sure nobody leaves without a big smile. Friendly, organised, and fast with numbers — that's you.</p>
+        <div class="job-skills"><span>Customer Service</span><span>Cash Handling</span><span>Front of House</span></div>
+        <button class="apply-btn" onclick="applyJob('Cashier/Host at Samaki Samaki')">Apply Now 🐟</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAREERS WAVUVI -->
+  <div class="tab-content" id="careers-wavuvi">
+    <div class="careers-brand-header">
+      <img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu">
+      <div><h3>Wavuvi Kempu — Kunduchi Beach</h3><p>Openings at our beach bar & events venue</p></div>
+    </div>
+    <div class="job-grid">
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🍹</span><div><h4>Head Bartender</h4><span class="job-type full-time">Full Time</span></div></div>
+        <p class="job-desc">You'll run the most beautiful bar on Kunduchi Beach. Master of our DIY Cocktail Bag recipes, creator of new signature drinks, trainer of the bar team. Must be able to make 30+ cocktails on a busy Saturday sunset without breaking a sweat. Or breaking a bottle.</p>
+        <div class="job-skills"><span>Mixology</span><span>Cocktail Creation</span><span>Team Leadership</span></div>
+        <button class="apply-btn" onclick="applyJob('Head Bartender at Wavuvi Kempu')">Apply Now ⚓</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🎪</span><div><h4>Events Coordinator</h4><span class="job-type full-time">Full Time</span></div></div>
+        <p class="job-desc">Sunset Sessions, beach bonfires, birthday buyouts, corporate events — you'll plan and execute all of it. You're a multitasker who can manage a DJ lineup and a catering order simultaneously while making it all look effortless. Events experience required.</p>
+        <div class="job-skills"><span>Event Planning</span><span>Logistics</span><span>Marketing</span><span>Vendor Management</span></div>
+        <button class="apply-btn" onclick="applyJob('Events Coordinator at Wavuvi Kempu')">Apply Now ⚓</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🎧</span><div><h4>DJ Resident</h4><span class="job-type part-time">Freelance / Resident</span></div></div>
+        <p class="job-desc">Wavuvi Kempu needs a resident DJ who understands the Indian Ocean sunset mood. Not just music — an experience. Afro house, bongo flava, Afrobeats, coastal vibes. Send us a mix. If we start moving, we'll call you.</p>
+        <div class="job-skills"><span>DJing</span><span>Afrobeats</span><span>Bongo Flava</span><span>Reading the Crowd</span></div>
+        <button class="apply-btn" onclick="applyJob('DJ Resident at Wavuvi Kempu')">Apply Now ⚓</button>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><span class="job-emoji">🏖️</span><div><h4>Beach Service Staff</h4><span class="job-type part-time">Part Time / Weekends</span></div></div>
+        <p class="job-desc">You'll serve drinks, snacks and good energy to guests across the beach. The job is simple. The vibe is immaculate. You need to love the beach, love people, and not mind sandy feet. Experience welcome, but personality is what we're hiring.</p>
+        <div class="job-skills"><span>Service</span><span>Beach Environment</span><span>Energy</span><span>Swahili</span></div>
+        <button class="apply-btn" onclick="applyJob('Beach Service Staff at Wavuvi Kempu')">Apply Now ⚓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="careers-footer-note">
+    <p>📧 All applications go to: <a href="mailto:careers@kalitoswaygroup.com">careers@kalitoswaygroup.com</a></p>
+    <p>Subject line: Your name + Role you're applying for. No CV longer than 2 pages. We read every single one.</p>
+    <p style="margin-top:8px;font-style:italic;opacity:0.7;">"Don't apply if you take yourself too seriously. Apply if you take the food seriously." — Karlos</p>
+  </div>
+
+  <div class="kwg-joke">🤣 Asked a new hire what their biggest weakness is. They said "kuku mzima at midnight." They start Monday. 🤣</div>
+</div>
+
+<!-- ========== EVENTS PAGE ========== -->
+<div class="page" id="page-events">
+  <div class="page-hero">
+    <h1 class="page-title">🎉 MATUKIO YANAYOKUJA</h1>
+    <p class="page-sub">Upcoming events — mark your calendar, warn your family, prepare your stomach</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('events','all')">🗓️ All Events</button>
+    <button class="tab-btn" onclick="switchTab('events','kuku')">🐔 Kukukuku</button>
+    <button class="tab-btn" onclick="switchTab('events','samaki')">🐟 Samaki Samaki</button>
+    <button class="tab-btn" onclick="switchTab('events','wavuvi')">⚓ Wavuvi Kempu</button>
+  </div>
+
+  <!-- ALL EVENTS -->
+  <div class="tab-content active" id="events-all">
+    <div class="events-timeline">
+
+      <div class="event-card wavuvi-event">
+        <div class="event-date-badge">
+          <span class="event-month">JUN</span>
+          <span class="event-day">13</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div>
+          <h3>Sunset Sessions Vol. 12</h3>
+          <p class="event-desc">The most anticipated beach party of the month is back. From 4pm as the sun drops over the Indian Ocean, three of Dar's finest DJs bring you through twilight and deep into the night. Sandy floors. Cold drinks. Legendary memories.</p>
+          <div class="dj-lineup">
+            <span class="lineup-label">🎧 DJ Lineup:</span>
+            <span class="dj-name">DJ Mazingira</span>
+            <span class="dj-name">DJ Bahari</span>
+            <span class="dj-name">KWave</span>
+          </div>
+          <div class="event-meta">
+            <span>⏰ 4:00 PM – Late</span>
+            <span>📍 Kunduchi Beach</span>
+            <span>🎟️ TSh 10,000 entry</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Book a VIP Table →</button>
+        </div>
+      </div>
+
+      <div class="event-card kuku-event">
+        <div class="event-date-badge kuku-badge">
+          <span class="event-month">JUN</span>
+          <span class="event-day">14</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag kuku-tag">🐔 Kukukuku</div>
+          <h3>Live Band Night ft. Marimba</h3>
+          <p class="event-desc">Kukukuku's most loved monthly night — live music, the smell of grilled kuku in the air, and a crowd that knows how to have a good time. Three acts across the evening. Come hungry. Leave happy.</p>
+          <div class="dj-lineup">
+            <span class="lineup-label">🎵 Lineup:</span>
+            <span class="dj-name">Band Marimba</span>
+            <span class="dj-name">Diva Shani</span>
+            <span class="dj-name">DJ Kipanga</span>
+          </div>
+          <div class="event-meta">
+            <span>⏰ 7:00 PM – 2:00 AM</span>
+            <span>📍 Msasani Peninsula</span>
+            <span>🎟️ Free entry</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Book a Table →</button>
+        </div>
+      </div>
+
+      <div class="event-card samaki-event">
+        <div class="event-date-badge samaki-badge">
+          <span class="event-month">JUN</span>
+          <span class="event-day">15</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag samaki-tag">🐟 Samaki Samaki</div>
+          <h3>Seafood Sunday Brunch</h3>
+          <p class="event-desc">Sunday is for seafood. Every week, our chef puts together a live cooking station right at the waterfront. Fresh fish, grilled prawns, octopus on the grill — and the sound of the ocean as your background music. Tables book out 2 weeks ahead. No, really.</p>
+          <div class="event-meta">
+            <span>⏰ 11:00 AM – 3:00 PM</span>
+            <span>📍 Waterfront</span>
+            <span>🎟️ TSh 55,000 per person (incl. 2 drinks)</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Book Your Spot →</button>
+        </div>
+      </div>
+
+      <div class="event-card wavuvi-event">
+        <div class="event-date-badge">
+          <span class="event-month">JUN</span>
+          <span class="event-day">20</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div>
+          <h3>Beach Bonfire Night</h3>
+          <p class="event-desc">Private bonfires on the beach, cocktails in hand, stars above. This is the most intimate event Wavuvi does. Limited spots. Tables of 6–12 only. Perfect for birthdays, anniversaries, or a very spontaneous Friday decision.</p>
+          <div class="event-meta">
+            <span>⏰ 7:00 PM – Midnight</span>
+            <span>📍 Kunduchi Beach (private area)</span>
+            <span>🎟️ TSh 400,000 per table</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Book a Bonfire →</button>
+        </div>
+      </div>
+
+      <div class="event-card kuku-event">
+        <div class="event-date-badge kuku-badge">
+          <span class="event-month">JUN</span>
+          <span class="event-day">21</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag kuku-tag">🐔 Kukukuku</div>
+          <h3>VIP Night — Members & Guests</h3>
+          <p class="event-desc">An exclusive evening for our VIP table holders and their guests. Curated menu, premium bottle service, private DJ, and a vibe that you genuinely cannot get anywhere else in Msasani. If you have to ask if you're on the list, call us first.</p>
+          <div class="event-meta">
+            <span>⏰ 8:00 PM – 3:00 AM</span>
+            <span>📍 Msasani Peninsula</span>
+            <span>🎟️ Invite & VIP booking only</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Request VIP Access →</button>
+        </div>
+      </div>
+
+      <div class="event-card wavuvi-event big-event">
+        <div class="event-date-badge birthday-badge">
+          <span class="event-month">JUL</span>
+          <span class="event-day">4</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div>
+          <h3>🎂 WAVUVI KEMPU 3RD BIRTHDAY BASH</h3>
+          <p class="event-desc">Three years of beach life, sunset sessions, legendary cocktails and memories that nobody fully remembers but everyone talks about. We're going all out for year three. Full beach, 5 DJs, live acts, special cocktail launch, the biggest bonfire we've ever built, and a birthday cake bigger than your problems.</p>
+          <div class="dj-lineup">
+            <span class="lineup-label">🎧 Lineup TBA — it's going to be big:</span>
+            <span class="dj-name">5 DJs</span>
+            <span class="dj-name">Live Acts</span>
+            <span class="dj-name">Special Guest</span>
+          </div>
+          <div class="event-meta">
+            <span>⏰ 12:00 PM – Sunrise</span>
+            <span>📍 Full Kunduchi Beach</span>
+            <span>🎟️ TSh 20,000 entry (VIP tables available)</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Book VIP for the Birthday →</button>
+        </div>
+      </div>
+
+      <div class="event-card samaki-event">
+        <div class="event-date-badge samaki-badge">
+          <span class="event-month">JUL</span>
+          <span class="event-day">5</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag samaki-tag">🐟 Samaki Samaki</div>
+          <h3>Chef's Table — 10 Seats Only</h3>
+          <p class="event-desc">Our head chef takes you on a 7-course journey through East African coastal cuisine. You'll sit at the kitchen counter, watch everything being prepared, taste dishes not on the regular menu, and leave with a perspective on seafood you didn't have before. 10 seats. Seriously. No exceptions.</p>
+          <div class="event-meta">
+            <span>⏰ 7:00 PM sharp</span>
+            <span>📍 Samaki Samaki, Waterfront</span>
+            <span>🎟️ TSh 150,000 per person (7 courses incl.)</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Secure Your Seat →</button>
+        </div>
+      </div>
+
+      <div class="event-card wavuvi-event">
+        <div class="event-date-badge">
+          <span class="event-month">JUL</span>
+          <span class="event-day">19</span>
+        </div>
+        <div class="event-details">
+          <div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div>
+          <h3>Taarab Night — Indian Ocean Serenade</h3>
+          <p class="event-desc">A night of traditional Taarab music — the sound of the East African coast, where Arabic, African and Indian musical traditions meet. Under the stars, by the ocean. This is Wavuvi Kempu showing a different side: quieter, deeper, and impossibly beautiful. Dress code: your best kanzu or kanga.</p>
+          <div class="event-meta">
+            <span>⏰ 7:30 PM – Midnight</span>
+            <span>📍 Kunduchi Beach, Wavuvi Kempu</span>
+            <span>🎟️ TSh 15,000 entry</span>
+          </div>
+          <button class="event-book-btn" onclick="showPage('book')">Book a Table →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FILTERED BY BRAND (reuse cards via JS tab switching) -->
+  <div class="tab-content" id="events-kuku">
+    <div class="brand-events-filter">
+      <div class="brand-filter-header"><img src="https://static.wixstatic.com/media/8acafd_c95c3b68de574b2182efc0b13500029b~mv2.png" alt="Kukukuku"><h3>Kukukuku Events</h3></div>
+    </div>
+    <div class="events-timeline">
+      <div class="event-card kuku-event"><div class="event-date-badge kuku-badge"><span class="event-month">JUN</span><span class="event-day">14</span></div><div class="event-details"><div class="event-brand-tag kuku-tag">🐔 Kukukuku</div><h3>Live Band Night ft. Marimba</h3><p class="event-desc">Live music, grilled kuku, good crowd. Three acts across the evening.</p><div class="dj-lineup"><span class="lineup-label">🎵 Lineup:</span><span class="dj-name">Band Marimba</span><span class="dj-name">Diva Shani</span><span class="dj-name">DJ Kipanga</span></div><div class="event-meta"><span>⏰ 7:00 PM – 2:00 AM</span><span>📍 Msasani</span><span>🎟️ Free</span></div><button class="event-book-btn" onclick="showPage('book')">Book a Table →</button></div></div>
+      <div class="event-card kuku-event"><div class="event-date-badge kuku-badge"><span class="event-month">JUN</span><span class="event-day">21</span></div><div class="event-details"><div class="event-brand-tag kuku-tag">🐔 Kukukuku</div><h3>VIP Night — Members & Guests</h3><p class="event-desc">Exclusive evening for VIP holders. Premium bottle service, private DJ.</p><div class="event-meta"><span>⏰ 8:00 PM – 3:00 AM</span><span>📍 Msasani</span><span>🎟️ Invite only</span></div><button class="event-book-btn" onclick="showPage('book')">Request VIP Access →</button></div></div>
+    </div>
+  </div>
+  <div class="tab-content" id="events-samaki">
+    <div class="brand-events-filter">
+      <div class="brand-filter-header"><img src="https://static.wixstatic.com/media/8acafd_42f7f5f0d4714cd4aba3740b2ae76a62~mv2.png" alt="Samaki Samaki"><h3>Samaki Samaki Events</h3></div>
+    </div>
+    <div class="events-timeline">
+      <div class="event-card samaki-event"><div class="event-date-badge samaki-badge"><span class="event-month">JUN</span><span class="event-day">15</span></div><div class="event-details"><div class="event-brand-tag samaki-tag">🐟 Samaki Samaki</div><h3>Seafood Sunday Brunch</h3><p class="event-desc">Live cooking station, fresh seafood, ocean views. Sells out every week.</p><div class="event-meta"><span>⏰ 11:00 AM – 3:00 PM</span><span>📍 Waterfront</span><span>🎟️ TSh 55,000 pp</span></div><button class="event-book-btn" onclick="showPage('book')">Book Your Spot →</button></div></div>
+      <div class="event-card samaki-event"><div class="event-date-badge samaki-badge"><span class="event-month">JUL</span><span class="event-day">5</span></div><div class="event-details"><div class="event-brand-tag samaki-tag">🐟 Samaki Samaki</div><h3>Chef's Table — 10 Seats Only</h3><p class="event-desc">7-course journey through East African coastal cuisine. 10 seats, no exceptions.</p><div class="event-meta"><span>⏰ 7:00 PM</span><span>📍 Waterfront</span><span>🎟️ TSh 150,000 pp</span></div><button class="event-book-btn" onclick="showPage('book')">Secure Your Seat →</button></div></div>
+    </div>
+  </div>
+  <div class="tab-content" id="events-wavuvi">
+    <div class="brand-events-filter">
+      <div class="brand-filter-header"><img src="https://static.wixstatic.com/media/8acafd_1564173e89a44ebea71d1d473366563b~mv2.png" alt="Wavuvi Kempu"><h3>Wavuvi Kempu Events</h3></div>
+    </div>
+    <div class="events-timeline">
+      <div class="event-card wavuvi-event"><div class="event-date-badge"><span class="event-month">JUN</span><span class="event-day">13</span></div><div class="event-details"><div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div><h3>Sunset Sessions Vol. 12</h3><p class="event-desc">Three DJs, beach, sunset, Indian Ocean. The monthly flagship event.</p><div class="dj-lineup"><span class="lineup-label">🎧</span><span class="dj-name">DJ Mazingira</span><span class="dj-name">DJ Bahari</span><span class="dj-name">KWave</span></div><div class="event-meta"><span>⏰ 4:00 PM – Late</span><span>📍 Kunduchi</span><span>🎟️ TSh 10,000</span></div><button class="event-book-btn" onclick="showPage('book')">Book VIP →</button></div></div>
+      <div class="event-card wavuvi-event"><div class="event-date-badge"><span class="event-month">JUN</span><span class="event-day">20</span></div><div class="event-details"><div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div><h3>Beach Bonfire Night</h3><p class="event-desc">Private bonfires, cocktails, stars. Tables of 6–12 only.</p><div class="event-meta"><span>⏰ 7:00 PM – Midnight</span><span>📍 Kunduchi</span><span>🎟️ TSh 400,000/table</span></div><button class="event-book-btn" onclick="showPage('book')">Book a Bonfire →</button></div></div>
+      <div class="event-card wavuvi-event big-event"><div class="event-date-badge birthday-badge"><span class="event-month">JUL</span><span class="event-day">4</span></div><div class="event-details"><div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div><h3>🎂 3RD BIRTHDAY BASH</h3><p class="event-desc">Five DJs, live acts, the biggest bonfire we've built. All day. All night.</p><div class="event-meta"><span>⏰ 12:00 PM – Sunrise</span><span>📍 Full Kunduchi Beach</span><span>🎟️ TSh 20,000</span></div><button class="event-book-btn" onclick="showPage('book')">Book VIP →</button></div></div>
+      <div class="event-card wavuvi-event"><div class="event-date-badge"><span class="event-month">JUL</span><span class="event-day">19</span></div><div class="event-details"><div class="event-brand-tag wavuvi-tag">⚓ Wavuvi Kempu</div><h3>Taarab Night</h3><p class="event-desc">Traditional Taarab music under the stars by the Indian Ocean. Kanzu or kanga encouraged.</p><div class="event-meta"><span>⏰ 7:30 PM – Midnight</span><span>📍 Kunduchi</span><span>🎟️ TSh 15,000</span></div><button class="event-book-btn" onclick="showPage('book')">Book a Table →</button></div></div>
+    </div>
+  </div>
+
+  <div class="kwg-joke">📅 Pro tip: Save the Wavuvi Birthday Bash date in your phone right now. Tell your boss you have a "family commitment." Tell your family you have a "work thing." Tell yourself the truth: this is the event of the year. 📅</div>
+</div>
+
+</div>
+<script>
+
+
+// ===== PAGE ROUTING =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + name);
+  if (target) { target.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.id === 'nav-' + name);
+  });
+}
+
+// ===== TAB SWITCHING =====
+function switchTab(section, brand) {
+  const prefix = section + '-';
+  document.querySelectorAll('#page-' + section + ' .tab-btn').forEach((btn, i) => {
+    const brands = {gallery:['kuku','samaki','wavuvi'], book:['kuku','samaki','wavuvi'],
+      menu:['kuku','samaki','wavuvi'], order:['kuku','samaki','wavuvi'],
+      careers:['kuku','samaki','wavuvi'], events:['all','kuku','samaki','wavuvi']};
+    const list = brands[section] || [];
+    btn.classList.toggle('active', list[i] === brand);
+  });
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach(el => {
+    if (['kuku','samaki','wavuvi','all'].some(b => el.id === prefix + b)) {
+      el.classList.toggle('active', el.id === prefix + brand);
+    }
+  });
+}
+
+// ===== SUB-TABS (gallery) =====
+function switchSubTab(prefix, section) {
+  const container = document.getElementById(prefix + '-' + ['events','food','spaces'].find(s => document.getElementById(prefix+'-'+s)))?.parentElement;
+  const parent = document.querySelector('#' + prefix.replace('g-','gallery-'));
+  if (!parent) return;
+  parent.querySelectorAll('.sub-tab').forEach((btn, i) => {
+    const sections = ['events','food','spaces'];
+    btn.classList.toggle('active', sections[i] === section);
+  });
+  parent.querySelectorAll('.sub-content').forEach(el => {
+    el.classList.toggle('active', el.id === prefix + '-' + section);
+  });
+}
+
+// ===== TABLE TYPE SELECTION =====
+function selectTableType(el) {
+  const parent = el.closest('.tab-content');
+  if (!parent) return;
+  parent.querySelectorAll('.table-type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const typeText = el.dataset.type;
+  const input = parent.querySelector('input[id$="-table-type"]');
+  if (input) input.value = typeText;
+}
+
+// ===== CART =====
+const cart = { items: [], total: 0 };
+function addToOrder(name, price) {
+  cart.items.push({name, price});
+  cart.total += price;
+  const display = document.getElementById('cart-items-display');
+  const totalEl = document.getElementById('cart-total-kuku');
+  if (display) display.innerHTML = cart.items.map(i => '<div style="padding:4px 0;border-bottom:1px solid rgba(201,149,42,.1)">'+i.name+' — TSh '+i.price.toLocaleString()+'</div>').join('');
+  if (totalEl) totalEl.textContent = 'TSh ' + cart.total.toLocaleString();
+}
+
+// ===== BOOKING / REVIEW / APPLY =====
+function submitBooking(brand) {
+  alert('🙌 Asante! Your booking request at ' + brand + ' has been received!\n\nWe\'ll confirm via WhatsApp or call within 30 minutes.\n\nKaribu — we can\'t wait to have you! 🐔🐟⚓');
+}
+function submitReview() {
+  const stars = document.querySelectorAll('.star.active').length;
+  if (stars === 0) { alert('Please give us a star rating first! ⭐'); return; }
+  alert('⭐ Asante sana! Your ' + stars + '-star review means the world to us.\n\nWe read every single one — even the spicy ones. Especially the spicy ones.');
+}
+function applyJob(role) {
+  alert('🙌 Great choice applying for:\n"' + role + '"\n\nSend your CV + a short paragraph about yourself to:\ncareers@kalitoswaygroup.com\n\nSubject line: Your Name — ' + role + '\n\nWe\'ll be in touch within 5 days. Asante!');
+}
+function viewCart() {
+  if (cart.items.length === 0) { alert('Your order is empty! Add some items first 🍗'); return; }
+  alert('📱 Redirecting to WhatsApp to complete your order...\n\nYour total: TSh ' + cart.total.toLocaleString() + '\n\nItems: ' + cart.items.map(i=>i.name).join(', ') + '\n\nNote: In the live version, this opens WhatsApp with your order pre-filled!');
+}
+
+// ===== STAR RATING =====
+function rateStar(n) {
+  document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('active', i < n));
+}
+
+// ===== LOCATION MAP POPUP =====
+window.showLocationInfo = function(brand) {
+  // just highlight the relevant card
+  document.querySelectorAll('.location-card').forEach(c => c.style.borderColor = 'rgba(201,149,42,.2)');
+  const card = document.getElementById('locinfo-' + brand);
+  if (card) { card.style.borderColor = 'var(--coral)'; card.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+};
+
+// ===== CURSOR =====
+const cursor = document.querySelector('.cursor');
+const dot = document.querySelector('.cursor-dot');
+let mx = -100, my = -100;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (dot) { dot.style.left = mx + 'px'; dot.style.top = my + 'px'; }
+  if (cursor) { cursor.style.left = (mx - 16) + 'px'; cursor.style.top = (my - 16) + 'px'; }
+});
+document.addEventListener('mousedown', () => { if (cursor) cursor.style.transform = 'scale(.8)'; });
+document.addEventListener('mouseup', () => { if (cursor) cursor.style.transform = 'scale(1)'; });
+
+// ===== INIT =====
+showPage('home');
+
+</script>
+
+<!-- ========== KWG EDIT MODE ========== -->
+<style>
+#kwg-edit-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999999;
+  background: #1a1612;
+  border: 2px solid #c9952a;
+  color: #c9952a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer !important;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transition: all 0.3s;
+}
+#kwg-edit-btn:hover { background: #c9952a; color: #1a1612; }
+#kwg-edit-btn.active { background: #e07558; border-color: #e07558; color: #fff; }
+
+#kwg-edit-toolbar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 999998;
+  background: #1a1612;
+  border-top: 2px solid #e07558;
+  padding: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'DM Sans', sans-serif;
+}
+#kwg-edit-toolbar.visible { display: flex; }
+#kwg-edit-toolbar .toolbar-left { color: #f5ead7; font-size: 13px; line-height: 1.5; }
+#kwg-edit-toolbar .toolbar-left strong { color: #e07558; }
+#kwg-edit-toolbar .toolbar-right { display: flex; gap: 10px; flex-wrap: wrap; }
+.kwg-tb-btn {
+  padding: 9px 20px;
+  border-radius: 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer !important;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.kwg-tb-btn.save { background: #c9952a; color: #1a1612; }
+.kwg-tb-btn.save:hover { background: #e8b84b; }
+.kwg-tb-btn.cancel { background: transparent; color: #d4b896; border: 1px solid #d4b896; }
+.kwg-tb-btn.cancel:hover { background: rgba(212,184,150,0.1); }
+.kwg-tb-btn.undo { background: transparent; color: #e07558; border: 1px solid #e07558; }
+.kwg-tb-btn.undo:hover { background: rgba(224,117,88,0.1); }
+
+/* Editable element highlighting */
+body.kwg-edit-mode [data-kwg-editable]:hover {
+  outline: 2px dashed #c9952a !important;
+  outline-offset: 2px !important;
+  border-radius: 3px;
+  background: rgba(201,149,42,0.06) !important;
+}
+body.kwg-edit-mode [data-kwg-editable]:focus {
+  outline: 2px solid #e07558 !important;
+  outline-offset: 2px !important;
+  background: rgba(224,117,88,0.08) !important;
+  border-radius: 3px;
+}
+body.kwg-edit-mode [data-kwg-editable] {
+  cursor: text !important;
+}
+
+#kwg-pw-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  background: rgba(26,22,18,0.96);
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+#kwg-pw-overlay.visible { display: flex; }
+#kwg-pw-box {
+  background: #2a2420;
+  border: 2px solid #c9952a;
+  border-radius: 16px;
+  padding: 36px 40px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+}
+#kwg-pw-box h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: #f5ead7;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+#kwg-pw-box p {
+  font-family: 'DM Sans', sans-serif;
+  color: #d4b896;
+  font-size: 13px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+#kwg-pw-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(201,149,42,0.4);
+  background: #1a1612;
+  color: #f5ead7;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 4px;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+}
+#kwg-pw-input:focus { border-color: #e07558; }
+#kwg-pw-submit {
+  width: 100%;
+  padding: 12px;
+  background: #e07558;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  cursor: pointer !important;
+  transition: background 0.2s;
+}
+#kwg-pw-submit:hover { background: #c9952a; }
+#kwg-pw-error {
+  color: #e07558;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  margin-top: 10px;
+  display: none;
+}
+#kwg-saved-toast {
+  position: fixed;
+  bottom: 90px;
+  right: 28px;
+  z-index: 9999999;
+  background: #2a2420;
+  border: 1px solid #c9952a;
+  color: #f5ead7;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Push content up when toolbar visible */
+body.kwg-edit-mode { padding-bottom: 70px; }
+</style>
+
+<!-- Password overlay -->
+<div id="kwg-pw-overlay">
+  <div id="kwg-pw-box">
+    <h3>✏️ EDIT MODE</h3>
+    <p>Enter your KWG edit password to unlock editing. Once in, click any text to change it.</p>
+    <input type="password" id="kwg-pw-input" placeholder="••••••••" maxlength="30">
+    <button id="kwg-pw-submit" onclick="kwgCheckPassword()">Unlock Edit Mode →</button>
+    <div id="kwg-pw-error">❌ Wrong password. Try again.</div>
+  </div>
+</div>
+
+<!-- Floating edit button -->
+<button id="kwg-edit-btn" onclick="kwgOpenPasswordModal()">✏️ Edit Site</button>
+
+<!-- Bottom toolbar (shown in edit mode) -->
+<div id="kwg-edit-toolbar">
+  <div class="toolbar-left">
+    <strong>✏️ Edit Mode is ON</strong><br>
+    Click any <span style="color:#c9952a">highlighted text</span> to edit it. Changes only save when you click Save & Download.
+  </div>
+  <div class="toolbar-right">
+    <button class="kwg-tb-btn undo" onclick="kwgUndoAll()">↩ Undo All</button>
+    <button class="kwg-tb-btn cancel" onclick="kwgExitEditMode()">✕ Exit</button>
+    <button class="kwg-tb-btn save" onclick="kwgSaveAndDownload()">💾 Save & Download</button>
+  </div>
+</div>
+
+<div id="kwg-saved-toast">✅ File saved! Replace your old file with this one.</div>
+
+<script>
+(function() {
+  const PASSWORD = 'kwg2025';
+  let editMode = false;
+  let originalValues = {};
+
+  // Tag all editable elements
+  function tagEditables() {
+    const selectors = [
+      '.menu-name', '.menu-desc', '.menu-price',
+      '.order-name', '.order-desc', '.order-price',
+      '.event-details h3', '.event-desc',
+      '.event-meta span', '.dj-name',
+      '.job-card h4', '.job-desc',
+      '.job-skills span',
+      '.contact-row p', '.contact-row a',
+      '.loc-detail p',
+      '.loc-card-header h3', '.loc-card-header span',
+      '.table-type-card h4', '.table-type-card p', '.table-price',
+      '.brand-book-header h2', '.brand-book-header p',
+      '.order-brand-info h3', '.order-brand-info p',
+      '.diy-section-header p',
+      '.careers-brand-header h3', '.careers-brand-header p',
+      '.menu-brand-header p',
+      '.brand-detail-card h4',
+      'footer p',
+      '.kwg-joke',
+      '.careers-footer-note p',
+      '.menu-note',
+      '.review-sub',
+      '.page-sub',
+      '.diy-hero-text p',
+    ];
+    let idx = 0;
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (!el.dataset.kwgEditable) {
+          el.dataset.kwgEditable = idx++;
+          el.setAttribute('contenteditable', 'false');
+          originalValues[el.dataset.kwgEditable] = el.innerHTML;
+        }
+      });
+    });
+  }
+
+  // Enable editing
+  function enableEditing() {
+    document.querySelectorAll('[data-kwg-editable]').forEach(el => {
+      el.setAttribute('contenteditable', 'true');
+      el.style.cursor = 'text';
+    });
+  }
+
+  // Disable editing
+  function disableEditing() {
+    document.querySelectorAll('[data-kwg-editable]').forEach(el => {
+      el.setAttribute('contenteditable', 'false');
+      el.style.cursor = '';
+      el.blur();
+    });
+  }
+
+  window.kwgOpenPasswordModal = function() {
+    if (editMode) { kwgExitEditMode(); return; }
+    document.getElementById('kwg-pw-overlay').classList.add('visible');
+    setTimeout(() => document.getElementById('kwg-pw-input').focus(), 100);
+  };
+
+  window.kwgCheckPassword = function() {
+    const val = document.getElementById('kwg-pw-input').value;
+    if (val === PASSWORD) {
+      document.getElementById('kwg-pw-overlay').classList.remove('visible');
+      document.getElementById('kwg-pw-input').value = '';
+      document.getElementById('kwg-pw-error').style.display = 'none';
+      kwgEnterEditMode();
+    } else {
+      document.getElementById('kwg-pw-error').style.display = 'block';
+      document.getElementById('kwg-pw-input').value = '';
+      document.getElementById('kwg-pw-input').focus();
+    }
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (document.getElementById('kwg-pw-overlay').classList.contains('visible') && e.key === 'Enter') {
+      kwgCheckPassword();
+    }
+    if (e.key === 'Escape') {
+      document.getElementById('kwg-pw-overlay').classList.remove('visible');
+    }
+  });
+
+  function kwgEnterEditMode() {
+    editMode = true;
+    tagEditables();
+    enableEditing();
+    document.body.classList.add('kwg-edit-mode');
+    document.getElementById('kwg-edit-btn').classList.add('active');
+    document.getElementById('kwg-edit-btn').textContent = '✕ Exit Edit';
+    document.getElementById('kwg-edit-toolbar').classList.add('visible');
+  }
+
+  window.kwgExitEditMode = function() {
+    editMode = false;
+    disableEditing();
+    document.body.classList.remove('kwg-edit-mode');
+    document.getElementById('kwg-edit-btn').classList.remove('active');
+    document.getElementById('kwg-edit-btn').textContent = '✏️ Edit Site';
+    document.getElementById('kwg-edit-toolbar').classList.remove('visible');
+  };
+
+  window.kwgUndoAll = function() {
+    if (!confirm('Undo ALL changes and restore original text?')) return;
+    document.querySelectorAll('[data-kwg-editable]').forEach(el => {
+      const orig = originalValues[el.dataset.kwgEditable];
+      if (orig !== undefined) el.innerHTML = orig;
+    });
+  };
+
+  window.kwgSaveAndDownload = function() {
+    // Temporarily disable edit mode visuals for clean export
+    disableEditing();
+    document.body.classList.remove('kwg-edit-mode');
+
+    // Remove contenteditable attrs from the saved copy
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(el => {
+      el.removeAttribute('contenteditable');
+      el.style.cursor = '';
+    });
+    // Reset edit button state in clone
+    const editBtn = clone.querySelector('#kwg-edit-btn');
+    if (editBtn) { editBtn.classList.remove('active'); editBtn.textContent = '✏️ Edit Site'; }
+    const toolbar = clone.querySelector('#kwg-edit-toolbar');
+    if (toolbar) toolbar.classList.remove('visible');
+
+    const content = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([content], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kwg_website_updated.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    // Re-enable edit mode
+    enableEditing();
+    document.body.classList.add('kwg-edit-mode');
+
+    const toast = document.getElementById('kwg-saved-toast');
+    toast.style.display = 'block';
+    setTimeout(() => toast.style.display = 'none', 4000);
+  };
+
+})();
+</script>
+
+</body>
+</html>
